@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalila Casa Repostera case</title>
+<meta name="claude:search" content="Portfolio of Adrian Granados featuring the Dalila Casa Repostera case: Paula, an AI assistant on WhatsApp; the team dashboard; and the Shopify integration. A black page with electric blue accents, an animated circuit, an interactive dashboard demo with sample data, and measured results. English by default with a Spanish switch. Also: case study, automation consultant.">
+<meta name="description" content="Case study: a bakery running on an AI assistant, a custom dashboard and Shopify at the center.">
+<style>
+:root{color-scheme:dark;--bg:#000;--surface:#020A14;--card:#041628;--line:#0A2540;--blue:#00BFFF;--cyan:#00FFFF;--ink:#E0F4FF;--dim:#8FB0CC;--red:#FF7A4D;--amber:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+p{max-width:66ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--dim)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#000d;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .w{display:flex;align-items:center;gap:22px;height:60px}
+nav b{margin-right:auto;font-weight:700}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}
+nav a:hover{color:var(--blue)}
+nav .up{color:var(--ink);font-size:16px}
+#lang{min-width:44px;min-height:44px;margin-left:-6px;border:0;background:none;color:var(--dim);font:500 14px system-ui,sans-serif;cursor:pointer}#lang:hover{color:var(--blue)}
+@media(max-width:640px){nav .w>a:not([href="#contacto"]){display:none}}
+.hero{position:relative;background:radial-gradient(90% 70% at 75% 55%,#04203a 0,#000 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p{margin-top:20px;font-size:18px}
+.go{display:inline-block;margin-top:28px;padding:13px 22px;border-radius:14px;background:var(--blue);color:#00121f;font-weight:700;text-decoration:none}
+.go:hover{background:var(--cyan)}
+.hero svg{width:100%;height:auto;display:block}
+.hero text{fill:var(--ink);font-size:17px;font-weight:600}.hero .s{fill:var(--dim);font-size:14px;font-weight:400}
+.wire{fill:none;stroke:#0b3f63;stroke-width:2}
+.pulse{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-dasharray:26 400;animation:run 3.6s linear infinite}
+@keyframes run{from{stroke-dashoffset:426}to{stroke-dashoffset:0}}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.5}.box.on{stroke:var(--blue)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hero text{font-size:22px}.hero .s{display:none}}
+</style>
+<nav aria-label="Sections"><div class="w"><b><a class="up" href="index.html">← Adrian Granados</a></b><a href="#paula">Paula</a><a href="#panel">Dashboard</a><a href="#integracion">Integration</a><a href="#contacto">Contact</a><button id="lang" type="button" lang="es" aria-label="Ver en español">ES</button></div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>A bakery that replies in 29 seconds and runs from a single screen</h1>
+    <p class="dim">I'm Adrian Granados. For Dalila Casa Repostera, in Zapopan, Mexico, I designed and built an AI assistant that answers WhatsApp, a custom dashboard for the team, and the integration that ties it all to Shopify.</p>
+    <a class="go" href="#resultados">See the results</a>
+  </div>
+  <svg viewBox="0 0 700 470" role="img" aria-label="A WhatsApp message reaches Paula, she builds the order in Shopify, and the order appears in the team dashboard">
+    <g><path class="wire" d="M170 95H250Q270 95 270 115V165"/><path class="wire" d="M370 230H440Q460 230 460 210V115Q460 95 480 95H500"/><path class="wire" d="M590 140V300"/><path class="wire" d="M270 295V340Q270 360 290 360H470"/><path class="wire" d="M170 390H230Q250 390 250 370V295"/></g>
+    <g><path class="pulse" d="M170 95H250Q270 95 270 115V165"/><path class="pulse" style="animation-delay:.9s" d="M370 230H440Q460 230 460 210V115Q460 95 480 95H500"/><path class="pulse" style="animation-delay:1.8s" d="M590 140V300"/><path class="pulse" style="animation-delay:2.4s" d="M270 295V340Q270 360 290 360H470"/></g>
+    <rect class="box" x="10" y="50" width="160" height="90" rx="16"/><text x="30" y="88">Customer</text><text class="s" x="30" y="113">on WhatsApp</text>
+    <circle cx="270" cy="230" r="100" fill="none" stroke="#0A2540" stroke-width="1.5"/><circle cx="270" cy="230" r="82" fill="#00131f" stroke="#00BFFF" stroke-width="2.5"/><circle cx="270" cy="230" r="91" fill="none" stroke="#00BFFF" stroke-opacity=".25" stroke-width="9"/>
+    <text x="270" y="226" text-anchor="middle" style="font-size:30px;font-weight:700">Paula</text><text class="s" x="270" y="252" text-anchor="middle">AI assistant</text>
+    <rect class="box on" x="500" y="50" width="185" height="90" rx="16"/><text x="520" y="88">Shopify</text><text class="s" x="520" y="113">order and payment</text>
+    <rect class="box on" x="470" y="300" width="215" height="140" rx="16"/><text x="490" y="334">Team dashboard</text>
+    <g fill="#0A2540"><rect x="490" y="352" width="175" height="18" rx="5"/><rect x="490" y="378" width="175" height="18" rx="5"/><rect x="490" y="404" width="175" height="18" rx="5"/></g><g fill="#00BFFF"><rect x="490" y="352" width="96" height="18" rx="5"/><rect x="490" y="378" width="58" height="18" rx="5"/><rect x="490" y="404" width="128" height="18" rx="5"/></g>
+    <rect class="box" x="10" y="345" width="160" height="90" rx="16"/><text x="30" y="383">Database</text><text class="s" x="30" y="408">every message</text>
+  </svg>
+</div></header>
+
+<style>
+.res{background:var(--surface);border-block:1px solid var(--line)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:40px}
+.figs b{display:block;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+.figs span{display:block;margin-top:10px;color:var(--dim)}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px}
+.cmp h3{margin-bottom:14px}
+.bar{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.bar i{display:flex;align-items:center;height:34px;border-radius:8px;background:#12395a;padding-left:10px;font-style:normal;font-weight:600;white-space:nowrap}
+.bar i.on{background:var(--blue);color:#00121f}
+.bar i.out{padding-left:0;overflow:visible}.bar i.out em{font-style:normal;color:var(--ink);padding-left:calc(100% + 10px)}
+.res .note{margin-top:36px;max-width:110ch}
+@media(max-width:800px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="res band" id="resultados"><div class="w">
+  <h2>The first month live</h2>
+  <div class="figs">
+    <div><b>9,688</b><span>messages answered by Paula</span></div>
+    <div><b>67%</b><span>of her chats were handled without the team stepping in</span></div>
+    <div><b>1,919</b><span>messages answered while the shop was closed</span></div>
+    <div><b>122</b><span>orders closed through a link or cart from Paula</span></div>
+  </div>
+  <div class="cmp">
+    <div><h3>More conversations per day</h3><div class="bar"><span>Before</span><i style="width:58%">69</i></div><div class="bar"><span>With Paula</span><i class="on" style="width:100%">120</i></div></div>
+    <div><h3>Fewer messages typed by the team per day</h3><div class="bar"><span>Before</span><i style="width:100%">311</i></div><div class="bar"><span>With Paula</span><i class="on" style="width:46%">144</i></div></div>
+    <div><h3>Faster replies</h3><div class="bar"><span>Before</span><i style="width:100%">4.9 min</i></div><div class="bar"><span>With Paula</span><i class="on out" style="width:10%"><em>29 s</em></i></div></div>
+  </div>
+  <p class="note">November 17 to December 22, 2026, compared with the 6 days before (November 11 to 16). Reply time is the median; before Paula, the team replied. December also had holiday dinner campaigns, which brought in more conversations.</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.two>div>p{margin-top:18px}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0}
+.steps li{position:relative;padding:0 0 22px 34px}
+.steps li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid var(--blue)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:11px;top:23px;bottom:-5px;width:2px;background:#0b3f63}
+.steps p{color:var(--dim);margin-top:3px}
+.phone{max-width:390px;width:100%;margin:auto;border-radius:34px;padding:18px 14px 20px;background:var(--surface);border:1.5px solid var(--blue);box-shadow:0 0 0 7px #001726}
+.phone header{display:flex;gap:10px;align-items:center;padding:4px 8px 14px;border-bottom:1px solid var(--line)}
+.phone header i{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#00121f;font-style:normal;font-weight:700;display:grid;place-items:center}
+.phone header span{display:block;font-size:13px;color:var(--dim);line-height:1.2}
+.msg{width:fit-content;max-width:86%;margin-top:10px;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.42;background:var(--card);border:1px solid var(--line)}
+.msg.me{margin-left:auto;background:#06314e;border-color:#0b4a73}
+.msg u{color:var(--blue)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="paula"><div class="w two">
+  <div>
+    <h2>Paula sells, and knows when to hand the chat to a person</h2>
+    <p class="dim">She serves real customers on the bakery's WhatsApp. She understands text, photos and voice notes, checks the live catalog, and builds a cart with a pickup day and time. The customer pays in the online store.</p>
+    <ol class="steps">
+      <li><h3>Waits for the whole message</h3><p>She pauses a few seconds in case the customer is still typing, then reads the earlier conversation.</p></li>
+      <li><h3>Decides whether AI is needed</h3><p>Repeat questions, such as the address, get a fixed reply. It costs less and the answer is always the same.</p></li>
+      <li><h3>Checks before she answers</h3><p>Prices and products come from Shopify at that moment, not from memory.</p></li>
+      <li><h3>Goes through a final filter</h3><p>Plain code reviews every reply: it fixes links, blocks unapproved ones, and stops internal text from getting out.</p></li>
+      <li><h3>Calls the team when it matters</h3><p>A complaint, a bank transfer or a large order goes to a person, and Paula pauses in that chat.</p></li>
+      <li><h3>Gets reviewed every night</h3><p>A second AI process grades a sample of her replies and points out what to improve.</p></li>
+    </ol>
+  </div>
+  <div>
+    <div class="phone" role="img" aria-label="Sample conversation in which Paula builds a cart for a customer">
+      <header><i>P</i><div><b>Paula</b><span>Dalila Casa Repostera</span></div></header>
+      <div class="msg me">Hi! I'd like a tiramisu for 4 people</div>
+      <div class="msg">Hi! I'm Paula from Dalila 😊<br>The Maison tiramisu serves 4 and costs $360 MXN.<br>What day and time would you like to pick it up?</div>
+      <div class="msg me">Saturday at 4</div>
+      <div class="msg">Done! Here's your cart with 1 Maison tiramisu ($360 MXN) for Saturday at 4:00 pm 🫶🏻<br><u>dalilacasarepostera.com/cart</u></div>
+      <div class="msg me">Perfect, thanks!</div>
+    </div>
+    <p class="note" style="text-align:center;margin:16px auto 0">Sample conversation. Paula talks to customers in Spanish.</p>
+  </div>
+</div></section>
+
+<style>
+.pan{background:var(--surface);border-block:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.app{margin-top:40px;overflow:hidden;background:#000;border-color:#0b3f63}
+.tabs{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--dim);font:600 15px system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#00BFFF20;border-color:var(--blue);color:var(--blue)}
+.view{padding:clamp(14px,2vw,24px);min-height:380px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kp div,.col,.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kp b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.2}.kp span{font-size:14px;color:var(--dim)}
+.days{display:flex;align-items:flex-end;gap:clamp(4px,1vw,12px);height:190px;margin-top:22px}.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--dim)}.days i{background:linear-gradient(#00BFFF,#0a5f8f);border-radius:6px 6px 0 0;margin-bottom:6px}
+.ord{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin-top:10px}.ord:first-child{margin-top:0}.ord b{font-variant-numeric:tabular-nums}.ord span{color:var(--dim);font-size:15px}
+.tag{font-size:13px;font-weight:600;padding:4px 11px;border-radius:12px;border:1px solid currentColor;color:var(--blue);white-space:nowrap}.tag.ok{color:#2fe0c8}.tag.wait{color:var(--amber)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:12px;overflow-x:auto}.col h3{font-size:15px;margin-bottom:10px}.col p{background:#000;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:8px}.col.al{border-color:var(--red)}.col.al h3{color:var(--red)}
+.dem{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 84px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.dem i{display:flex;height:18px;border-radius:5px;overflow:hidden}.dem i s{background:var(--blue)}.dem i em{background:#12395a}.dem b{text-align:right}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:44px}.feat p{color:var(--dim);margin-top:6px}
+@media(max-width:760px){.head,.feat{grid-template-columns:minmax(0,1fr)}.ord{grid-template-columns:54px minmax(0,1fr);gap:4px 12px}.ord em{grid-column:2;justify-self:start;margin-top:6px}.kp b{font-size:22px}.kp div{padding:11px}.dem{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.dem i{grid-column:1/-1;grid-row:2}.tabs{gap:6px;padding:12px}.tabs button{padding:0 12px}}
+</style>
+<section class="pan band" id="panel"><div class="w">
+  <div class="head"><h2>A dashboard built around how this team works</h2><p class="dim">It is custom web software, frontend and backend, used on both computers and phones. It brings together results, orders, conversations, and what to order from the factory.</p></div>
+  <div class="card app">
+    <div class="tabs" role="tablist" aria-label="Dashboard tabs" id="tabs"></div>
+    <div class="view" id="view" role="tabpanel" tabindex="0"></div>
+  </div>
+  <p class="note" style="margin-top:14px">Interactive recreation with sample data. The real dashboard shows customer information and is private.</p>
+  <div class="feat">
+    <div><h3>Alerts nobody misses</h3><p>When Paula hands over a chat, the alert shows up on the orders screen with how long it has been waiting.</p></div>
+    <div><h3>One click, several systems</h3><p>Marking an order as delivered updates Shopify and the spreadsheet, and schedules the follow-up message.</p></div>
+    <div><h3>Inventory that looks after itself</h3><p>When a seasonal item reaches 95% of its quota, it stops selling and the team gets an alert.</p></div>
+  </div>
+</div></section>
+
+<style>
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,60px);align-items:center;margin-top:48px}
+.map ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.map li{position:relative;padding:15px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.map li span{display:block;color:var(--dim);font-size:15px;line-height:1.4}
+.map li::after{content:"";position:absolute;top:50%;width:clamp(16px,4vw,60px);height:2px;background:linear-gradient(90deg,#0b3f63,var(--blue))}
+.map ul:first-child li::after{left:100%}.map ul:last-child li::after{right:100%;transform:scaleX(-1)}
+.core{border:2px solid var(--blue);border-radius:28px;padding:clamp(24px,3vw,44px) 24px;text-align:center;background:radial-gradient(circle at 50% 35%,#07385a,#041628 70%);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.core b{font-size:clamp(28px,3.6vw,42px);line-height:1.1}.core p{margin:12px auto 0;color:var(--dim)}
+.role{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:64px}.role p{color:var(--dim);margin-top:6px}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}.map li::after{display:none}.core{order:-1}.role{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.role{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="integracion"><div class="w">
+  <div class="head"><h2>Shopify at the center, everything else connected</h2><p class="dim">Orders came in through the counter, the website, WhatsApp and delivery apps. Today they all end up in Shopify, and 28 active automations keep everything else in sync.</p></div>
+  <div class="map">
+    <ul><li><b>WhatsApp</b><span>Paula, receipts and follow-ups</span></li><li><b>Online store</b><span>catalog, bundles, deposits and pickup</span></li><li><b>Counter and apps</b><span>point of sale, Uber Eats and Rappi</span></li></ul>
+    <div class="core"><b>Shopify</b><p>Inventory, orders and customers in one place</p></div>
+    <ul><li><b>Dedicated database</b><span>order and message history for measurement</span></li><li><b>Team dashboard</b><span>daily operations and results</span></li><li><b>Google Sheets</b><span>the team's sheet, which now fills itself in</span></li></ul>
+  </div>
+  <div class="role">
+    <div><h3>Discovery</h3><p>Learning how the team worked and what was worth keeping.</p></div>
+    <div><h3>Build</h3><p>Assistant, dashboard, database, automations and store.</p></div>
+    <div><h3>Testing</h3><p>Changes are tested on a copy before they reach the team.</p></div>
+    <div><h3>Measurement</h3><p>One clear rule for where each sale came from, with nothing counted twice.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tec{background:#00BFFF;color:#00121f}
+.tec .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px}
+.tec dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}.tec dt{font-weight:700}.tec dd{margin:2px 0 0}
+.fin .w{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
+@media(max-width:760px){.tec .w,.tec dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tec band" style="padding-block:clamp(40px,5vw,72px)"><div class="w"><h2>What it's built with</h2>
+<dl><div><dt>AI</dt><dd>Claude for conversation, order parsing and auditing; OpenAI for images and audio</dd></div><div><dt>Automation</dt><dd>n8n, webhooks and JavaScript</dd></div><div><dt>Data</dt><dd>Supabase and PostgreSQL</dd></div><div><dt>Commerce</dt><dd>Shopify Admin API over GraphQL, point of sale and store apps</dd></div><div><dt>Messaging</dt><dd>WhatsApp through an API</dd></div><div><dt>Frontend</dt><dd>HTML, CSS and JavaScript, served on the client's domain</dd></div></dl></div></section>
+
+<footer class="fin band" id="contacto"><div class="w"><div><h2>Adrian Granados</h2><p class="dim" style="margin-top:14px">Automation and AI consultant. I design, build and integrate.</p></div><a class="go" style="margin:0" href="https://github.com/A-Granados-R">GitHub: A-Granados-R</a></div></footer>
+
+<script>
+{
+const ES={"Sections":"Secciones","A WhatsApp message reaches Paula, she builds the order in Shopify, and the order appears in the team dashboard":"Un mensaje de WhatsApp llega a Paula, ella arma el pedido en Shopify y el pedido aparece en el panel del equipo","Dashboard":"El panel","Integration":"Integración","Contact":"Contacto","← Adrian Granados":"← Adrian Granados","A bakery that replies in 29 seconds and runs from a single screen":"Una pastelería que contesta en 29 segundos y se opera desde una sola pantalla","I'm Adrian Granados. For Dalila Casa Repostera, in Zapopan, Mexico, I designed and built an AI assistant that answers WhatsApp, a custom dashboard for the team, and the integration that ties it all to Shopify.":"Soy Adrian Granados. Para Dalila Casa Repostera, en Zapopan, Jalisco, diseñé y construí un asistente de IA que atiende WhatsApp, un panel a la medida para el equipo y la conexión de todo con Shopify.","See the results":"Ver los resultados","Customer":"Cliente","on WhatsApp":"escribe por WhatsApp","AI assistant":"asistente de IA","order and payment":"pedido y pago","Team dashboard":"Panel del equipo","Database":"Base de datos","every message":"cada mensaje","The first month live":"El primer mes en operación","messages answered by Paula":"mensajes contestados por Paula","67%":"67 %","of her chats were handled without the team stepping in":"de sus chats se atendieron sin que entrara el equipo","messages answered while the shop was closed":"mensajes contestados con la tienda cerrada","orders closed through a link or cart from Paula":"pedidos cerrados con un link o carrito de Paula","More conversations per day":"Más conversaciones al día","Fewer messages typed by the team per day":"Menos mensajes escritos por el equipo al día","Faster replies":"Respuesta más rápida","Before":"Antes","With Paula":"Con Paula","November 17 to December 22, 2026, compared with the 6 days before (November 11 to 16). Reply time is the median; before Paula, the team replied. December also had holiday dinner campaigns, which brought in more conversations.":"Del 17 de noviembre al 22 de diciembre de 2026, contra los 6 días anteriores (11 al 16 de noviembre). La respuesta es la mediana: antes la daba el equipo. En diciembre también hubo campañas de cenas navideñas, que trajeron más conversaciones.","Paula sells, and knows when to hand the chat to a person":"Paula vende, y sabe cuándo pasarle el chat a una persona","She serves real customers on the bakery's WhatsApp. She understands text, photos and voice notes, checks the live catalog, and builds a cart with a pickup day and time. The customer pays in the online store.":"Atiende clientes reales en el WhatsApp de la pastelería. Entiende texto, fotos y audios, consulta el catálogo en vivo y arma el carrito con día y hora de recogida. El cliente paga en la tienda en línea.","Waits for the whole message":"Junta el mensaje completo","She pauses a few seconds in case the customer is still typing, then reads the earlier conversation.":"Espera unos segundos por si el cliente sigue escribiendo y lee la conversación anterior.","Decides whether AI is needed":"Decide si hace falta IA","Repeat questions, such as the address, get a fixed reply. It costs less and the answer is always the same.":"Las preguntas repetidas, como la dirección, salen con respuesta fija. Así cuesta menos y no hay margen de error.","Checks before she answers":"Consulta antes de afirmar","Prices and products come from Shopify at that moment, not from memory.":"Precios y productos salen de Shopify en ese momento, no de su memoria.","Goes through a final filter":"Pasa por un filtro final","Plain code reviews every reply: it fixes links, blocks unapproved ones, and stops internal text from getting out.":"Código sin IA revisa cada respuesta: corrige links, bloquea los que no son de la tienda y detiene textos internos.","Calls the team when it matters":"Avisa al equipo cuando toca","A complaint, a bank transfer or a large order goes to a person, and Paula pauses in that chat.":"Una queja, un pago por transferencia o un pedido grande pasan a una persona, y Paula se pausa en ese chat.","Gets reviewed every night":"Se revisa cada noche","A second AI process grades a sample of her replies and points out what to improve.":"Otro proceso de IA califica una muestra de sus respuestas y señala qué mejorar.","Sample conversation in which Paula builds a cart for a customer":"Conversación de ejemplo en la que Paula arma un carrito para un cliente","Hi! I'd like a tiramisu for 4 people":"Hola! Quiero un tiramisú para 4 personas","Hi! I'm Paula from Dalila 😊":"Hola! Soy Paula de Dalila 😊","The Maison tiramisu serves 4 and costs $360 MXN.":"El tiramisú Maison es para 4 personas y cuesta $360.","What day and time would you like to pick it up?":"Para qué día y a qué hora lo quieres recoger?","Saturday at 4":"El sábado a las 4","Done! Here's your cart with 1 Maison tiramisu ($360 MXN) for Saturday at 4:00 pm 🫶🏻":"Listo, aquí está tu carrito con 1 tiramisú Maison ($360) para el sábado a las 4:00 pm 🫶🏻","Perfect, thanks!":"Perfecto, gracias!","Sample conversation. Paula talks to customers in Spanish.":"Conversación de ejemplo con el tono real de Paula","A dashboard built around how this team works":"Un panel hecho para como trabaja este equipo","It is custom web software, frontend and backend, used on both computers and phones. It brings together results, orders, conversations, and what to order from the factory.":"Es un software web propio, frontend y backend, que usan en computadora y celular. Reúne resultados, pedidos, conversaciones y lo que hay que pedirle a la fábrica.","Dashboard tabs":"Pestañas del panel","Interactive recreation with sample data. The real dashboard shows customer information and is private.":"Recreación interactiva con datos de ejemplo. El panel real muestra información de clientes y es privado.","Alerts nobody misses":"Avisos que no se pierden","When Paula hands over a chat, the alert shows up on the orders screen with how long it has been waiting.":"Si Paula pasa un chat al equipo, el aviso aparece en la pantalla de pedidos con el tiempo que lleva esperando.","One click, several systems":"Un clic, varios sistemas","Marking an order as delivered updates Shopify and the spreadsheet, and schedules the follow-up message.":"Marcar un pedido como entregado actualiza Shopify y la hoja de cálculo, y programa el mensaje de seguimiento.","Inventory that looks after itself":"Inventario que se cuida solo","When a seasonal item reaches 95% of its quota, it stops selling and the team gets an alert.":"Cuando una pieza de temporada llega al 95 % de su cupo, deja de venderse y el equipo recibe el aviso.","Shopify at the center, everything else connected":"Shopify al centro, y todo lo demás conectado","Orders came in through the counter, the website, WhatsApp and delivery apps. Today they all end up in Shopify, and 28 active automations keep everything else in sync.":"Los pedidos entraban por mostrador, página, WhatsApp y apps de reparto. Hoy todos terminan en Shopify, y 28 automatizaciones activas mantienen lo demás al día.","Paula, receipts and follow-ups":"Paula, recibos y seguimiento","Online store":"Tienda en línea","catalog, bundles, deposits and pickup":"catálogo, paquetes, anticipos y recogida","Counter and apps":"Mostrador y apps","point of sale, Uber Eats and Rappi":"punto de venta, Uber Eats y Rappi","Inventory, orders and customers in one place":"Inventario, pedidos y clientes en un solo lugar","Dedicated database":"Base de datos propia","order and message history for measurement":"historial de pedidos y mensajes para medir","daily operations and results":"operación diaria y resultados","the team's sheet, which now fills itself in":"la hoja del equipo, que ahora se llena sola","Discovery":"Diagnóstico","Learning how the team worked and what was worth keeping.":"Revisar cómo trabajaba el equipo y qué convenía conservar.","Build":"Construcción","Assistant, dashboard, database, automations and store.":"Asistente, panel, base de datos, automatizaciones y tienda.","Testing":"Pruebas","Changes are tested on a copy before they reach the team.":"Los cambios se prueban en una copia antes de llegar al equipo.","Measurement":"Medición","One clear rule for where each sale came from, with nothing counted twice.":"Una regla clara de qué venta vino de dónde, sin contarla dos veces.","What it's built with":"Con qué está hecho","AI":"IA","Claude for conversation, order parsing and auditing; OpenAI for images and audio":"Claude para conversar, interpretar pedidos y auditar; OpenAI para imágenes y audio","Automation":"Automatización","n8n, webhooks and JavaScript":"n8n, webhooks y JavaScript","Data":"Datos","Supabase and PostgreSQL":"Supabase y PostgreSQL","Commerce":"Comercio","Shopify Admin API over GraphQL, point of sale and store apps":"Shopify Admin API en GraphQL, punto de venta y apps de la tienda","Messaging":"Mensajería","WhatsApp through an API":"WhatsApp por API","HTML, CSS and JavaScript, served on the client's domain":"HTML, CSS y JavaScript, servido en el dominio del cliente","Automation and AI consultant. I design, build and integrate.":"Consultor de automatización e inteligencia artificial. Diseño, construyo e integro.","orders this week":"pedidos en la semana","chats handled":"chats atendidos","to reply":"en responder","Home":"Inicio","Orders":"Pedidos","Demand":"Demanda","1 Maison tiramisu · taken by Paula":"1 Tiramisú Maison · tomado por Paula","2 banana loaf cakes · taken by the team":"2 Panqués de plátano · tomado por el equipo","1 Famille shortcake · website":"1 Shortcake Famille · página web","6 cookies · 50% deposit":"6 Galletas · 50 % de anticipo","To deliver":"Por entregar","Delivered":"Entregado","Payment due":"Falta pago","Needs the team":"Necesita al equipo","Wants to pay by transfer · 4 min":"Quiere pagar por transferencia · 4 min","Paula replying":"Paula atendiendo","Asking about cakes for 10":"Pregunta por pasteles para 10","Asked for the menu":"Pidió el menú","About to buy":"Por comprar","Cart sent, pickup Saturday":"Carrito enviado, recoge el sábado","Choosing a flavor":"Eligiendo sabor","Bought":"Compró","Maison tiramisu":"Tiramisú Maison","Famille tiramisu":"Tiramisú Famille","Maison shortcake":"Shortcake Maison","Banana loaf cake":"Panqué de plátano","Petit cheesecake":"Cheesecake Petit","24 pcs":"24 pzas","18 pcs":"18 pzas","21 pcs":"21 pzas","12 pcs":"12 pzas","Light blue: already booked. Dark blue: counter estimate. Together they make the factory order.":"Azul claro: ya agendado. Azul oscuro: estimado de mostrador. La suma es la orden a la fábrica.","Mon":"L","Tue":"M","Wed":"X","Thu":"J","Fri":"V","Sat":"S","Sun":"D"};
+const root=document.documentElement,langB=document.getElementById('lang');let es=false;
+const orig=new WeakMap();
+const paint=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#lang'))continue;if(!orig.has(n))orig.set(n,n.data);const o=orig.get(n),k=o.trim();n.data=es&&ES[k]?o.replace(k,()=>ES[k]):o}};
+const arias=[...document.querySelectorAll('[aria-label]:not(#lang)')].map(e=>[e,e.getAttribute('aria-label')]);
+const setLang=v=>{es=v;root.lang=es?'es':'en';document.title=es?'Caso Dalila Casa Repostera':'Dalila Casa Repostera case';langB.textContent=es?'EN':'ES';langB.lang=es?'en':'es';langB.setAttribute('aria-label',es?'View in English':'Ver en español');for(const[e,t]of arias)e.setAttribute('aria-label',es&&ES[t]||t);paint(document.body)};
+const dias=[['Mon',42],['Tue',55],['Wed',48],['Thu',70],['Fri',86],['Sat',100],['Sun',63]];
+const V={
+Home:`<div class="kp"><div><b>148</b><span>orders this week</span></div><div><b>312</b><span>chats handled</span></div><div><b>31 s</b><span>to reply</span></div></div><div class="days">${dias.map(d=>`<div><i style="height:${d[1]*.85}%"></i>${d[0]}</div>`).join('')}</div>`,
+Orders:[['11:00','Laura M.','1 Maison tiramisu · taken by Paula','To deliver',''],['12:30','Jorge R.','2 banana loaf cakes · taken by the team','Delivered','ok'],['16:00','Ana P.','1 Famille shortcake · website','To deliver',''],['18:30','Carlos T.','6 cookies · 50% deposit','Payment due','wait']].map(o=>`<div class="ord"><b>${o[0]}</b><div><b>${o[1]}</b><br><span>${o[2]}</span></div><em class="tag ${o[4]}" style="font-style:normal">${o[3]}</em></div>`).join(''),
+Chats:`<div class="cols">${[['Needs the team','al',['Wants to pay by transfer · 4 min']],['Paula replying','',['Asking about cakes for 10','Asked for the menu']],['About to buy','',['Cart sent, pickup Saturday','Choosing a flavor']],['Bought','',['Maison tiramisu','Brownies']]].map(c=>`<div class="col ${c[1]}"><h3>${c[0]}</h3>${c[2].map(t=>`<p>${t}</p>`).join('')}</div>`).join('')}</div>`,
+Demand:[['Famille tiramisu',58,22,24],['Maison shortcake',32,28,18],['Banana loaf cake',24,46,21],['Petit cheesecake',18,22,12]].map(d=>`<div class="dem"><span>${d[0]}</span><i><s style="width:${d[1]}%"></s><em style="width:${d[2]}%"></em></i><b>${d[3]} pcs</b></div>`).join('')+`<p class="note" style="margin-top:16px">Light blue: already booked. Dark blue: counter estimate. Together they make the factory order.</p>`
+};
+const tabs=document.getElementById('tabs'),view=document.getElementById('view'),names=Object.keys(V);
+tabs.innerHTML=names.map(n=>`<button role="tab" id="t-${n}" data-n="${n}" aria-controls="view">${n}</button>`).join('');
+const show=n=>{view.innerHTML=V[n];paint(view);view.setAttribute('aria-labelledby','t-'+n);for(const b of tabs.children){const on=b.dataset.n===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}};
+tabs.addEventListener('click',e=>{if(e.target.matches('button'))show(e.target.dataset.n)});
+tabs.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(names.indexOf(document.activeElement.dataset.n)+d+names.length)%names.length;show(names[i]);tabs.children[i].focus()});
+show('Orders');
+langB.addEventListener('click',()=>{setLang(!es);try{localStorage.setItem('lang',es?'es':'en')}catch{}});
+try{if(localStorage.getItem('lang')==='es')setLang(true)}catch{}
+}
+</script>
+</body>
+</html>

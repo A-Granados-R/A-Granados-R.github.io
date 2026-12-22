@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adrian Granados portfolio</title>
+<meta name="claude:search" content="Professional home page of Adrian Granados, automation and AI specialist. Shows who he is, his most relevant project (Dalila Casa Repostera, with its own page), other projects, a short personal introduction, work history and contact details. Black page with electric blue accents and a ring of connected systems. English by default with a Spanish switch. Also: resume, CV, portfolio.">
+<meta name="description" content="Adrian Granados, automation and AI specialist.">
+<style>
+:root{color-scheme:dark;--bg:#000;--surface:#020A14;--card:#041628;--line:#0A2540;--blue:#00BFFF;--cyan:#00FFFF;--ink:#E0F4FF;--dim:#8FB0CC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px;font-weight:600;line-height:1.3}
+p{max-width:66ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,7vw,100px)}.alt{background:var(--surface);border-block:1px solid var(--line)}
+.dim{color:var(--dim)}
+.go{display:inline-block;padding:13px 22px;border-radius:14px;background:var(--blue);color:#00121f;font-weight:700;text-decoration:none}.go:hover{background:var(--cyan)}
+.go.two{background:none;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}.go.two:hover{background:#00BFFF20}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:#000d;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .w{display:flex;align-items:center;gap:22px;height:60px}nav b{margin-right:auto}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{color:var(--blue)}
+#lang{min-width:44px;min-height:44px;margin-left:-6px;border:0;background:none;color:var(--dim);font:500 14px system-ui,sans-serif;cursor:pointer}#lang:hover{color:var(--blue)}
+@media(max-width:640px){nav a:not([href="#contact"]){display:none}}
+.hero{background:radial-gradient(80% 80% at 78% 50%,#04203a 0,#000 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.hero h1{font-size:clamp(38px,5vw,52px)}
+.hero .t{margin-top:10px;font-size:clamp(20px,2.4vw,26px);color:var(--blue);font-weight:600;line-height:1.3}
+.hero .s{margin-top:22px;font-size:18px}
+.btn{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(4,auto);gap:14px clamp(18px,3vw,44px);justify-content:start;margin:40px 0 0}.facts dt{font-weight:700}.facts dd{margin:0;color:var(--dim);font-size:15px;line-height:1.4}
+.hero svg{width:100%;max-width:460px;height:auto;display:block;margin:auto}
+.hero svg text{fill:var(--ink);font-weight:600;font-size:15px;text-anchor:middle}
+.spin{transform-origin:230px 230px;animation:sp 26s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:340px}}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav aria-label="Sections"><div class="w"><b>Adrian Granados</b><a href="#projects">Projects</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="lang" type="button" lang="es" aria-label="Ver en español">ES</button></div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>Adrian Granados</h1>
+    <p class="t">Automation and AI specialist</p>
+    <p class="s dim">I like finding the slow, repetitive part of a job and making it run by itself. I use AI every day to do it, and I have worked inside a law firm, a marketing agency and a bakery.</p>
+    <div class="btn"><a class="go" href="#projects">See my projects</a><a class="go two" href="#contact">Contact me</a></div>
+    <dl class="facts"><div><dt>4+ years</dt><dd>in tech and operations</dd></div><div><dt>2 legal roles</dt><dd>law firm and legal marketing</dd></div><div><dt>English C2</dt><dd>and native Spanish</dd></div><div><dt>Mexico</dt><dd>working remotely</dd></div></dl>
+  </div>
+  <svg viewBox="0 0 460 460" role="img" aria-label="Calls, forms, email, reports, spreadsheets and customer records connected around Adrian Granados">
+    <circle cx="230" cy="230" r="172" fill="none" stroke="#0A2540" stroke-width="2"/><circle class="spin" cx="230" cy="230" r="172" fill="none" stroke="#00FFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="60 1021"/>
+    <g stroke="#0b3f63" stroke-width="2"><path d="M230 58V130M379 144L317 180M379 316L317 280M230 402V330M81 316L143 280M81 144L143 180"/></g>
+    <circle cx="230" cy="230" r="100" fill="#00131f" stroke="#00BFFF" stroke-width="3"/><circle cx="230" cy="230" r="110" fill="none" stroke="#00BFFF" stroke-opacity=".22" stroke-width="10"/>
+    <text x="230" y="254" style="font-size:70px;font-weight:700;letter-spacing:-2px">AG</text>
+    <g fill="#041628" stroke="#00BFFF" stroke-width="1.5"><rect x="180" y="38" width="100" height="42" rx="14"/><rect x="330" y="122" width="100" height="42" rx="14"/><rect x="330" y="296" width="100" height="42" rx="14"/><rect x="170" y="380" width="120" height="42" rx="14"/><rect x="30" y="296" width="100" height="42" rx="14"/><rect x="30" y="122" width="100" height="42" rx="14"/></g>
+    <text x="230" y="64">Calls</text><text x="380" y="148">Forms</text><text x="380" y="322">Email</text><text x="230" y="406">Spreadsheets</text><text x="80" y="322">Reports</text><text x="80" y="148">CRM</text>
+  </svg>
+</div></header>
+
+<style>
+.star{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);margin-top:36px;border:1.5px solid var(--blue);border-radius:24px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;transition:box-shadow .2s}
+.star:hover{box-shadow:0 0 0 6px #00BFFF22}
+.star>div{padding:clamp(24px,4vw,52px)}
+.lab{color:var(--blue);font-weight:600;font-size:15px}
+.star h3{font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:8px 0 16px}
+.star .go{margin-top:26px}
+.nums{background:var(--blue);color:#00121f;display:grid;align-content:center;gap:22px}.nums div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:center;line-height:1.35}.nums b{font-size:clamp(38px,4.4vw,54px);line-height:1;letter-spacing:-.03em}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.more article{padding:26px;background:var(--card);border:1px solid var(--line);border-radius:16px}.more h3{margin:6px 0 10px}.more p{color:var(--dim)}
+@media(max-width:900px){.star,.more{grid-template-columns:minmax(0,1fr)}.nums div{grid-template-columns:120px minmax(0,1fr)}}
+</style>
+<section class="band alt" id="projects"><div class="w">
+  <h2>Projects</h2>
+  <a class="star" href="dalila.html">
+    <div><p class="lab">Most relevant project</p><h3>Dalila Casa Repostera</h3><p class="dim">A well-known bakery in Guadalajara. I run its technology: an AI assistant that serves customers on WhatsApp, a dashboard for the team, and everything connected to its online store.</p><span class="go">Open the project</span></div>
+    <div class="nums"><div><b>29 s</b><span>to reply to a customer; it used to take 4.9 minutes</span></div><div><b>67%</b><span>of the assistant's chats handled without the team</span></div><div><b>54%</b><span>fewer messages typed by the team per day</span></div></div>
+  </a>
+  <div class="more">
+    <article><p class="lab">Day-to-day work</p><h3>WebRunner Media Group</h3><p>My current job. I connect calls, forms and ads so each client's data arrives on its own.</p></article>
+    <article><p class="lab">Law firm</p><h3>Client intake and reports</h3><p>I spent a year inside a law firm, automating how new clients came in and building its first dashboard.</p></article>
+    <article><p class="lab">Personal project</p><h3>FinanZap</h3><p>A personal finance app I built on my own, with an AI assistant that answers questions about your spending.</p></article>
+  </div>
+</div></section>
+
+<style>
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px}
+.me dl{margin:0;display:grid;gap:26px}.me dt{font-size:20px;font-weight:600;line-height:1.3}.me dd{margin:4px 0 0;color:var(--dim);max-width:62ch}
+@media(max-width:800px){.me{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="w me">
+  <h2>A bit about me</h2>
+  <dl>
+    <div><dt>AI is part of my day</dt><dd>I use it to build, test and write. I also know when a person needs to check the result.</dd></div>
+    <div><dt>I learn by building</dt><dd>When something interests me, I make it. FinanZap, my own app, is one example.</dd></div>
+    <div><dt>I think about who will use it</dt><dd>I spent two years in tech support and led a team of 8, so I explain things in plain words.</dd></div>
+    <div><dd>Outside work, DJing is one of my most active hobbies.</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.xp{margin-top:32px;border-top:1px solid var(--line)}.xp>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:22px 0;border-bottom:1px solid var(--line)}.xp time{color:var(--blue);font-weight:600}.xp p{color:var(--dim);margin-top:4px}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,80px);margin-top:40px}.ex p{color:var(--dim);margin-top:6px}
+@media(max-width:700px){.xp>div,.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="experience"><div class="w">
+  <h2>Experience</h2>
+  <div class="xp" id="xp"></div>
+  <div class="ex"><div><h3>Tools</h3><p>n8n, Zapier, Apps Script, JavaScript, APIs, Google Sheets, HubSpot, Salesforce, GoHighLevel, monday.com, Lawmatics, PracticePanther, CallRail, Google Ads, GA4, Shopify, Supabase, Claude and OpenAI.</p></div><div><h3>Certifications</h3><p>IBM Data Analytics Program, December 2024. AI for Hospitality, Universidad Anáhuac Cancún.</p></div></div>
+</div></section>
+
+<style>
+.con{background:var(--blue);color:#00121f}.con .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center}
+.con dl{margin:0;border-top:1.5px solid #00121f}.con dl div{display:grid;grid-template-columns:100px minmax(0,1fr);padding:14px 0;border-bottom:1.5px solid #00121f}.con dt{font-weight:600}.con dd{margin:0;font-size:clamp(17px,2.2vw,22px);font-weight:700;overflow-wrap:anywhere}.con a{color:inherit}.con :focus-visible{outline-color:#00121f}
+@media(max-width:800px){.con .w{grid-template-columns:minmax(0,1fr)}.con dl div{grid-template-columns:78px minmax(0,1fr);align-items:center}}
+</style>
+<footer class="band con" id="contact"><div class="w"><div><h2>Let's talk</h2><p style="margin-top:12px">Write or call me, in English or Spanish.</p></div>
+<dl><div><dt>Phone</dt><dd><a href="tel:+523327215830">+52 33 2721 5830</a></dd></div><div><dt>Email</dt><dd><a href="mailto:adriangr6a@gmail.com">adriangr6a@gmail.com</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/A-Granados-R">A-Granados-R</a></dd></div></dl></div></footer>
+
+<script>
+{
+const XP=[['Nov 2025 – today','AI automation consultant, Dalila Casa Repostera','Independent project, with a break from March to August 2026.'],['Sep 2025 – today','System Integration Specialist, WebRunner Media Group','Marketing agency. Connections between tools, and reports.'],['Sep 2025 – Feb 2026','AI Automation Specialist, legal marketing agency','Part time. New client inquiries for law firms and other businesses.'],['Jul 2024 – Jul 2025','Software and data operations, law firm','Client intake, clean data and reports.'],['Mar 2022 – Jun 2024','Tech Support Team Lead, SpotOn','Promoted within five months to lead 8 people.']];
+const esc=s=>s.replace(/&/g,'&amp;');
+document.getElementById('xp').innerHTML=XP.map(r=>`<div><time>${r[0]}</time><div><h3>${esc(r[1])}</h3><p>${r[2]}</p></div></div>`).join('');
+const ES={
+"Sections": "Secciones",
+"Projects": "Proyectos",
+"Experience": "Experiencia",
+"Contact": "Contacto",
+"Automation and AI specialist": "Especialista en automatización e inteligencia artificial",
+"See my projects": "Ver mis proyectos",
+"Contact me": "Contáctame",
+"4+ years": "Más de 4 años",
+"in tech and operations": "en tecnología y operaciones",
+"2 legal roles": "2 puestos en el sector legal",
+"law firm and legal marketing": "firma de abogados y marketing legal",
+"English C2": "Inglés C2",
+"and native Spanish": "y español nativo",
+"Mexico": "México",
+"working remotely": "trabajo remoto",
+"Calls, forms, email, reports, spreadsheets and customer records connected around Adrian Granados": "Llamadas, formularios, correo, reportes, hojas de cálculo y clientes conectados alrededor de Adrian Granados",
+"Calls": "Llamadas",
+"Forms": "Formularios",
+"Email": "Correo",
+"Spreadsheets": "Hojas de cálculo",
+"Reports": "Reportes",
+"Most relevant project": "Proyecto más relevante",
+"Open the project": "Ver el proyecto",
+"to reply to a customer; it used to take 4.9 minutes": "para contestarle a un cliente; antes eran 4.9 minutos",
+"of the assistant's chats handled without the team": "de los chats del asistente se atienden sin el equipo",
+"fewer messages typed by the team per day": "menos mensajes escritos por el equipo al día",
+"Law firm": "Firma de abogados",
+"Day-to-day work": "Trabajo del día a día",
+"Personal project": "Proyecto personal",
+"Nov 2025 – today": "Nov 2025 – hoy",
+"AI automation consultant, Dalila Casa Repostera": "Consultor de automatización con IA, Dalila Casa Repostera",
+"Sep 2025 – today": "Sep 2025 – hoy",
+"System Integration Specialist, WebRunner Media Group": "Especialista en integración de sistemas, WebRunner Media Group",
+"Jul 2024 – Jul 2025": "Jul 2024 – jul 2025",
+"Tech Support Team Lead, SpotOn": "Líder de soporte técnico, SpotOn",
+"Mar 2022 – Jun 2024": "Mar 2022 – jun 2024",
+"Sep 2025 – Feb 2026": "Sep 2025 – feb 2026",
+"Tools": "Herramientas",
+"n8n, Zapier, Apps Script, JavaScript, APIs, Google Sheets, HubSpot, Salesforce, GoHighLevel, monday.com, Lawmatics, PracticePanther, CallRail, Google Ads, GA4, Shopify, Supabase, Claude and OpenAI.": "n8n, Zapier, Apps Script, JavaScript, APIs, Google Sheets, HubSpot, Salesforce, GoHighLevel, monday.com, Lawmatics, PracticePanther, CallRail, Google Ads, GA4, Shopify, Supabase, Claude y OpenAI.",
+"Certifications": "Certificaciones",
+"IBM Data Analytics Program, December 2024. AI for Hospitality, Universidad Anáhuac Cancún.": "Programa de análisis de datos de IBM, diciembre de 2024. IA para hotelería, Universidad Anáhuac Cancún.",
+"Let's talk": "Hablemos",
+"Phone": "Teléfono",
+"About me": "Sobre mí",
+"A bit about me": "Un poco sobre mí",
+"I like finding the slow, repetitive part of a job and making it run by itself. I use AI every day to do it, and I have worked inside a law firm, a marketing agency and a bakery.": "Me gusta encontrar la parte lenta y repetitiva de un trabajo y hacer que funcione sola. Uso inteligencia artificial todos los días para lograrlo, y he trabajado dentro de una firma de abogados, una agencia de marketing y una pastelería.",
+"A well-known bakery in Guadalajara. I run its technology: an AI assistant that serves customers on WhatsApp, a dashboard for the team, and everything connected to its online store.": "Una pastelería reconocida de Guadalajara. Llevo su tecnología: un asistente de IA que atiende clientes por WhatsApp, un panel para el equipo y todo conectado a su tienda en línea.",
+"My current job. I connect calls, forms and ads so each client's data arrives on its own.": "Mi trabajo actual. Conecto llamadas, formularios y anuncios para que los datos de cada cliente lleguen solos.",
+"Client intake and reports": "Captación de clientes y reportes",
+"I spent a year inside a law firm, automating how new clients came in and building its first dashboard.": "Pasé un año dentro de una firma de abogados: automaticé la llegada de clientes nuevos y construí su primer tablero.",
+"A personal finance app I built on my own, with an AI assistant that answers questions about your spending.": "Una app de finanzas personales que construí por mi cuenta, con un asistente de IA que contesta sobre tus gastos.",
+"AI is part of my day": "La IA es parte de mi día",
+"I use it to build, test and write. I also know when a person needs to check the result.": "La uso para construir, probar y escribir. También sé cuándo una persona tiene que revisar el resultado.",
+"I learn by building": "Aprendo construyendo",
+"When something interests me, I make it. FinanZap, my own app, is one example.": "Cuando algo me interesa, lo hago. Mi app, FinanZap, es un ejemplo.",
+"I think about who will use it": "Pienso en quién lo va a usar",
+"I spent two years in tech support and led a team of 8, so I explain things in plain words.": "Pasé dos años en soporte técnico y dirigí a un equipo de 8, así que explico las cosas con palabras sencillas.",
+"Outside work, DJing is one of my most active hobbies.": "Fuera del trabajo, ser DJ es uno de mis hobbies más activos.",
+"Independent project, with a break from March to August 2026.": "Proyecto independiente, con una pausa de marzo a agosto de 2026.",
+"Marketing agency. Connections between tools, and reports.": "Agencia de marketing. Conexiones entre herramientas y reportes.",
+"AI Automation Specialist, legal marketing agency": "Especialista en automatización con IA, agencia de marketing legal",
+"Part time. New client inquiries for law firms and other businesses.": "Medio tiempo. Prospectos nuevos para firmas de abogados y otros negocios.",
+"Software and data operations, law firm": "Software y operación de datos, firma de abogados",
+"Client intake, clean data and reports.": "Captación de clientes, datos limpios y reportes.",
+"Promoted within five months to lead 8 people.": "Ascendido en cinco meses para dirigir a 8 personas.",
+"Write or call me, in English or Spanish.": "Escríbeme o llámame, en inglés o en español."
+};
+const root=document.documentElement,langB=document.getElementById('lang');let es=false;
+const orig=new WeakMap();
+const paint=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#lang'))continue;if(!orig.has(n))orig.set(n,n.data);const o=orig.get(n),k=o.trim();n.data=es&&ES[k]?o.replace(k,()=>ES[k]):o}};
+const arias=[...document.querySelectorAll('[aria-label]:not(#lang)')].map(e=>[e,e.getAttribute('aria-label')]);
+const setLang=v=>{es=v;root.lang=es?'es':'en';document.title=es?'Portafolio de Adrian Granados':'Adrian Granados portfolio';langB.textContent=es?'EN':'ES';langB.lang=es?'en':'es';langB.setAttribute('aria-label',es?'View in English':'Ver en español');for(const[e,t]of arias)e.setAttribute('aria-label',es&&ES[t]||t);paint(document.body)};
+langB.addEventListener('click',()=>{setLang(!es);try{localStorage.setItem('lang',es?'es':'en')}catch{}});
+try{if(localStorage.getItem('lang')==='es')setLang(true)}catch{}
+}
+</script>
+</body>
+</html>
