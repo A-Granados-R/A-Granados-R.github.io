@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebRunner Media Group work</title>
+<meta name="description" content="Adrian Granados's day-to-day work in system integration at WebRunner Media Group.">
+<style>
+:root{color-scheme:dark;--bg:#000;--surface:#020A14;--card:#041628;--line:#0A2540;--blue:#00BFFF;--cyan:#00FFFF;--ink:#E0F4FF;--dim:#8FB0CC;--red:#FF7A4D;--amber:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+p{max-width:66ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--dim)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.say{margin:18px 0;padding:clamp(28px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:16px}
+.say blockquote{margin:0;display:grid;gap:14px}.say blockquote p{max-width:62ch;font-size:clamp(18px,2vw,22px);line-height:1.5;text-wrap:pretty}
+.say figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:24px}.say figcaption{flex-wrap:nowrap;gap:18px}.say img{flex:none;border-radius:50%;display:block}.say figcaption span{display:block;color:var(--dim);line-height:1.4}.say .tr{font-size:14px}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#000d;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .w{display:flex;align-items:center;gap:22px;height:60px}
+nav b{margin-right:auto;font-weight:700}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}
+nav a:hover{color:var(--blue)}
+nav .up{color:var(--ink);font-size:16px}
+#lang{min-width:44px;min-height:44px;margin-left:-6px;border:0;background:none;color:var(--dim);font:500 14px system-ui,sans-serif;cursor:pointer}#lang:hover{color:var(--blue)}
+@media(max-width:640px){nav .w>a:not([href="#contacto"]){display:none}}
+.hero{position:relative;background:radial-gradient(90% 70% at 75% 55%,#04203a 0,#000 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p{margin-top:20px;font-size:18px}
+.go{display:inline-block;margin-top:28px;padding:13px 22px;border-radius:14px;background:var(--blue);color:#00121f;font-weight:700;text-decoration:none}
+.go:hover{background:var(--cyan)}
+.hero svg{width:100%;height:auto;display:block}
+.hero text{fill:var(--ink);font-size:17px;font-weight:600}.hero .s{fill:var(--dim);font-size:14px;font-weight:400}
+.wire{fill:none;stroke:#0b3f63;stroke-width:2}
+.pulse{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-dasharray:26 400;animation:run 3.6s linear infinite}
+@keyframes run{from{stroke-dashoffset:426}to{stroke-dashoffset:0}}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.5}.box.on{stroke:var(--blue)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hero text{font-size:22px}.hero .s{display:none}}
+</style>
+<style>
+@media(max-width:560px){.mid{transform:translateY(48px)}}
+.w>.head{max-width:900px}.head p{margin-top:16px;color:var(--dim)}
+.src{background:var(--surface);border-block:1px solid var(--line)}
+.fix{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 72px;align-items:center;margin-top:48px}
+.fix svg{width:100%;height:auto}.grid text{fill:var(--ink);font-size:18px;font-weight:600}
+.fix ol{margin:0;padding:0;list-style:none;display:grid;gap:24px;counter-reset:n}
+.fix li{counter-increment:n;position:relative;padding-left:46px}.fix li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:700;font-size:15px;display:grid;place-items:center}
+.fix li p{color:var(--dim);margin-top:4px}
+.cap{margin-top:14px;font-size:14px;color:var(--dim)}
+.who{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);max-width:80ch}.who b{color:var(--ink)}
+.match{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 72px;align-items:center;margin-top:44px}
+.big{font-size:clamp(64px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--blue)}.match .big+p{margin-top:12px;color:var(--dim)}
+.tb{overflow-x:auto}.tb table{width:100%;border-collapse:collapse;font-size:15px}.tb th{text-align:left;font-weight:600;color:var(--dim);padding:0 14px 12px 0}.tb td{padding:14px 14px 14px 0;border-top:1px solid var(--line)}.tb td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+.ok{color:var(--blue);font-weight:600}.no{color:var(--amber);font-weight:600}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}.tri{row-gap:40px}.tri p{color:var(--dim);margin-top:8px}
+.time{display:grid;gap:30px;margin-top:44px;max-width:900px}.time h3{margin-bottom:12px}
+.bar{display:grid;grid-template-columns:74px minmax(0,1fr) ;gap:14px;align-items:center;margin-top:8px;font-size:15px;color:var(--dim)}.bar i{display:inline-block;vertical-align:middle;height:20px;border-radius:6px;background:#0b3f63;margin-right:12px}.bar.now i{background:var(--blue)}.bar b{color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.fix,.match,.tri{grid-template-columns:minmax(0,1fr)}}
+.tec{background:#00BFFF;color:#00121f}.tec .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px}
+.tec dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}.tec dt{font-weight:700}.tec dd{margin:2px 0 0}
+.fin .w{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
+@media(max-width:760px){.tec .w,.tec dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Sections"><div class="w"><b><a class="up" href="index.html">← Adrian Granados</a></b><a href="#day">Day to day</a><a href="#method">How I solve problems</a><a href="#ai">Working with AI</a><a href="#contacto">Contact</a><button id="lang" type="button" lang="es" aria-label="Ver en español">ES</button></div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>I make sure each lead arrives complete, along with the ad that brought it</h1>
+    <p class="dim">A lead is a person who calls or leaves their details because they want a quote. I'm Adrian Granados, System Integration Specialist at WebRunner Media Group, a marketing agency for home improvement companies in the United States and Canada.</p>
+    <a class="go" href="#day">See what I do</a>
+  </div>
+  <svg viewBox="0 0 660 420" role="img" aria-label="Ads, calls and forms go through an automation and end up in a sheet, GoHighLevel and the client's own system"><path class="wire" d="M160 70 C205 70 195 210 235 210"/><path class="pulse" d="M160 70 C205 70 195 210 235 210"/><path class="wire" d="M425 210 C465 210 455 70 500 70"/><path class="pulse" d="M425 210 C465 210 455 70 500 70"/><path class="wire" d="M160 210 C205 210 195 210 235 210"/><path class="pulse" d="M160 210 C205 210 195 210 235 210"/><path class="wire" d="M425 210 C465 210 455 210 500 210"/><path class="pulse" d="M425 210 C465 210 455 210 500 210"/><path class="wire" d="M160 350 C205 350 195 210 235 210"/><path class="pulse" d="M160 350 C205 350 195 210 235 210"/><path class="wire" d="M425 210 C465 210 455 350 500 350"/><path class="pulse" d="M425 210 C465 210 455 350 500 350"/><rect class="box" x="5" y="30" width="155" height="80" rx="14"/><text x="82" y="67" text-anchor="middle">Ad</text><text class="s" x="82" y="89" text-anchor="middle">Google or Facebook</text><rect class="box" x="5" y="170" width="155" height="80" rx="14"/><text x="82" y="207" text-anchor="middle">Call</text><text class="s" x="82" y="229" text-anchor="middle">tracked number</text><rect class="box" x="5" y="310" width="155" height="80" rx="14"/><text x="82" y="347" text-anchor="middle">Form</text><text class="s" x="82" y="369" text-anchor="middle">website or campaign</text><rect class="box" x="500" y="30" width="155" height="80" rx="14"/><text x="577" y="67" text-anchor="middle">Sheet</text><text class="s" x="577" y="89" text-anchor="middle">every lead, in order</text><rect class="box" x="500" y="170" width="155" height="80" rx="14"/><text x="577" y="207" text-anchor="middle">GoHighLevel</text><text class="s" x="577" y="229" text-anchor="middle">follow-up</text><rect class="box" x="500" y="310" width="155" height="80" rx="14"/><text x="577" y="347" text-anchor="middle">Client CRM</text><text class="s" x="577" y="369" text-anchor="middle">sales and status</text><rect class="box on" x="235" y="120" width="190" height="180" rx="20"/><text x="330" y="168" text-anchor="middle" class="mid" style="fill:var(--blue)">Automation</text><text class="s" x="330" y="200" text-anchor="middle">cleans the data</text><text class="s" x="330" y="226" text-anchor="middle">finds the source</text><text class="s" x="330" y="252" text-anchor="middle">checks for repeats</text></svg>
+</div></header>
+
+<section class="band" id="day"><div class="w">
+  <h2>What I do day to day</h2>
+  <div class="tri">
+    <div><h3>Track every lead</h3><p>I set up tracked phone numbers in CallRail, forms and UTMs, the tags in a link that say which ad a person came from.</p></div>
+    <div><h3>Connect systems</h3><p>I link forms, calls and ads with the CRM, the spreadsheets and each company's own tools, so nobody has to copy data by hand.</p></div>
+    <div><h3>Build automations</h3><p>I use n8n and Zapier, with JavaScript when the ready-made steps are not enough.</p></div>
+    <div><h3>Prepare reports</h3><p>Tables and dashboards that show which channels bring appointments and sales, used by strategists and ad specialists.</p></div>
+    <div><h3>Launch new accounts</h3><p>I set up the connections, send test leads and check that each one arrives complete before going live.</p></div>
+    <div><h3>Fix what fails</h3><p>An alert or a teammate tells me something is off. I find the cause, correct it and leave notes for the team.</p></div>
+  </div>
+</div></section>
+
+<section class="band src" id="method"><div class="w">
+  <div class="head"><h2>I look for the cause, then fix it once for everyone</h2><p>Many automations start from the same template. When one fails, the problem may be in all of them.</p></div>
+  <div class="fix">
+    <div><svg class="grid" viewBox="0 0 550 330" role="img" aria-label="A template at the top and the automations that came from it, with one failing case highlighted"><path class="wire" d="M275 74 V104 M45 104 H505 M45 104 V126 M137 104 V126 M229 104 V126 M321 104 V126 M413 104 V126 M505 104 V126"/><rect class="box on" x="175" y="12" width="200" height="62" rx="14"/><text x="275" y="50" text-anchor="middle">The template</text><rect x="25" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="71" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="117" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="163" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="209" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="255" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="301" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="347" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="393" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="439" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="485" y="132" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="25" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="71" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="117" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="163" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="209" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="255" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="301" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="347" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="393" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="439" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="485" y="180" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="25" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="71" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="117" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="163" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="209" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="255" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="301" y="228" width="38" height="38" rx="9" fill="#00BFFF" stroke="#00BFFF" stroke-width="1.5"/><rect x="347" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="393" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="439" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="485" y="228" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="25" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="71" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="117" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="163" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="209" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="255" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="301" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="347" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="393" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="439" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/><rect x="485" y="276" width="38" height="38" rx="9" fill="#041628" stroke="#0b3f63" stroke-width="1.5"/></svg><p class="cap">Example: one case fails, and the template shows where else to look.</p></div>
+    <ol>
+      <li><h3>I look at the real case</h3><p>I open the run that failed and check what came in and what each system answered.</p></li>
+      <li><h3>I ask how people use it</h3><p>The code is only half of it. How a team fills in a field or closes a sale often explains the error.</p></li>
+      <li><h3>I test the fix on one</h3><p>I save a backup, correct a single case and confirm that only the planned part changed.</p></li>
+      <li><h3>I apply it to the rest</h3><p>Then I update the template, so the next automation starts out right.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="source"><div class="w">
+  <div class="head"><h2>Data the team can trust</h2><p>Names change, records arrive half empty and people write things their own way. I build tools that compare, complete and point out what is doubtful.</p></div>
+  <div class="match">
+    <div><h3 style="font-size:clamp(24px,3vw,32px)">Blank beats wrong</h3><p style="margin-top:12px;color:var(--dim)">If a match is not certain, the tool leaves it empty for a person to decide. It suggests first, and the original data stays untouched until someone approves.</p></div>
+    <div><div class="tb"><table><thead><tr><th>Old record</th><th>Real campaign</th><th>Decision</th></tr></thead><tbody>
+      <tr><td>roofing_fall_24</td><td>Roofing · Fall</td><td class="ok">Filled in</td></tr>
+      <tr><td>Siding (old)</td><td>Siding · Search</td><td class="ok">Filled in</td></tr>
+      <tr><td>promo 2</td><td>Two possible matches</td><td class="no">Left blank</td></tr>
+    </tbody></table></div><p class="cap">Example with made-up names.</p></div>
+  </div>
+</div></section>
+
+<section class="band src" id="ai"><div class="w">
+  <div class="head"><h2>Faster with AI, and still checked by me</h2><p>I use Claude Code to investigate, write and test. This is how long a fix takes me, investigation included.</p></div>
+  <div class="time">
+    <div><h3>A complex problem</h3><div class="bar"><span>Before</span><span><i style="width:27%"></i><b>1 to 3 hours</b></span></div><div class="bar now"><span>Today</span><span><i style="width:3%"></i><b>about 20 minutes</b></span></div></div>
+    <div><h3>A very complex one</h3><div class="bar"><span>Before</span><span><i style="width:54%"></i><b>up to 6 hours</b></span></div><div class="bar now"><span>Today</span><span><i style="width:6%"></i><b>about 40 minutes</b></span></div></div>
+    <p class="cap" style="margin:0">My own estimate. Bars show the longest time in each range.</p>
+  </div>
+  <div class="tri">
+    <div><h3>I set the rules</h3><p>I decide what changes, what stays the same and when to stop.</p></div>
+    <div><h3>I check real results</h3><p>I look at a run with real data before I call something done.</p></div>
+    <div><h3>AI only where it helps</h3><p>If a simple rule solves it, I use the rule. It's free and gives the same answer every time.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <div class="head"><h2>The same work fits any business that receives inquiries</h2><p>A clinic, a law firm and a roofing company share these three needs.</p></div>
+  <div class="tri">
+    <div><h3>Intake</h3><p>Calls, forms and ads in one place, with repeat contacts detected.</p></div>
+    <div><h3>Follow-up</h3><p>The status of each inquiry, up to date in every system.</p></div>
+    <div><h3>Reports</h3><p>Which channels bring clients, beyond clicks.</p></div>
+  </div>
+</div></section>
+
+<style>
+.try .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:40px;align-items:start}
+.try .lead{margin-top:14px;color:var(--dim)}
+.pan{padding:26px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pick button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:500 15px system-ui,sans-serif;cursor:pointer}.pick button:hover{border-color:var(--blue)}.pick [aria-pressed=true]{border-color:var(--blue);background:#00bfff22}
+.try label{display:block;margin-top:14px;font-size:14px;color:var(--dim)}.try input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:15px ui-monospace,Menlo,Consolas,monospace}
+.run{width:100%;min-height:52px;margin-top:20px;border:0;border-radius:14px;background:var(--blue);color:#00121f;font:700 16px system-ui,sans-serif;cursor:pointer}.run:hover{background:var(--cyan)}.run:disabled{background:#0A2540;color:var(--dim);cursor:default}
+.flow{list-style:none;margin:0;padding:0}.flow li{position:relative;padding:0 0 22px 50px;min-height:64px}.flow li:last-child{padding-bottom:0;min-height:44px}
+.flow li::before{content:"";position:absolute;left:9px;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid #1d5580;background:var(--card);z-index:1}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:19px;top:24px;bottom:-2px;width:2px;background:var(--line)}
+.flow .on::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px #00bfff2e}.flow .on:not(:last-child)::after{background:var(--blue)}.flow .warn::before{background:#F59E0B;border-color:#F59E0B;box-shadow:0 0 0 5px #f59e0b2e}
+.flow b{display:block;font-weight:600}.flow span{color:var(--dim);overflow-wrap:anywhere}.flow .on span{color:var(--ink)}
+.out{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;margin-top:32px}.out h3{font-size:18px;margin-bottom:14px}
+.scr{overflow-x:auto}.out table{width:100%;border-collapse:collapse;font-size:15px}.out th{text-align:left;color:var(--dim);font-weight:500;padding:0 14px 10px 0;white-space:nowrap}.out td{padding:11px 14px 11px 0;border-top:1px solid var(--line);white-space:nowrap}.out .hit td{color:var(--blue)}
+.bars{display:grid;gap:16px}.bars i{display:block;height:12px;margin-top:6px;border-radius:6px;background:var(--blue);transition:width .5s}.bars div{font-size:15px}.bars em{float:right;font-style:normal;font-weight:600}
+.try details{margin-top:28px}.try summary{padding:12px 0;color:var(--blue);font-weight:600;cursor:pointer}.try pre{margin:0;padding:22px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+.next{margin-top:26px;color:var(--dim);max-width:none}.next a{font-weight:600;margin-right:22px;display:inline-block;padding:6px 0}
+@media(max-width:860px){.try .top,.out{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band src try" id="try"><div class="w">
+  <h2>Try a small version</h2>
+  <p class="lead">A person leaves their details and the system cleans them, finds which ad brought them, checks for repeats and updates the report. Edit the fields and see what happens.</p>
+  <div class="top">
+    <form class="pan" id="f" autocomplete="off">
+      <div class="pick" role="group" aria-label="Examples"><button type="button" aria-pressed="true">New person</button><button type="button" aria-pressed="false">Repeated</button><button type="button" aria-pressed="false">Missing data</button></div>
+      <label>Name<input id="i-name" maxlength="60"></label>
+      <label>Phone<input id="i-phone" maxlength="30" inputmode="tel"></label>
+      <label>Link they came from<input id="i-link" maxlength="200"></label>
+      <button class="run" id="run">Run the automation</button>
+    </form>
+    <div class="pan"><ol class="flow" id="flow" aria-live="polite"></ol></div>
+  </div>
+  <div class="out">
+    <div class="pan"><h3>Database</h3><div class="scr"><table><thead><tr><th>Name</th><th>Phone</th><th>Source</th><th>Campaign</th></tr></thead><tbody id="rows" class="dyn"></tbody></table></div></div>
+    <div class="pan"><h3>Report by source</h3><div class="bars dyn" id="bars"></div></div>
+  </div>
+  <details><summary>See the code that just ran</summary><pre class="dyn" tabindex="0"><code id="code"></code></pre></details>
+  <p class="cap">It runs in your browser with made-up contacts, and nothing you type is sent or saved.</p>
+</div></section>
+
+<section class="tec band" style="padding-block:clamp(40px,5vw,72px)"><div class="w"><h2>Tools I use here</h2>
+<dl><div><dt>Automation</dt><dd>n8n, Zapier, JavaScript, APIs and webhooks</dd></div><div><dt>Client systems</dt><dd>GoHighLevel, JobTread, JobNimbus and others</dd></div><div><dt>Lead tracking</dt><dd>CallRail, Google Ads, Google Tag Manager and Instapage</dd></div><div><dt>Data and AI</dt><dd>Google Sheets, BigQuery, Looker Studio and Claude Code</dd></div></dl></div></section>
+
+<footer class="fin band" id="contacto"><div class="w"><div><h2>Adrian Granados</h2><p class="dim" style="margin-top:14px">Automation and AI specialist</p></div><a class="go" style="margin:0" href="index.html#contact">Contact me</a></div></footer>
+<script>
+{
+const ES={"Received": "Llega el aviso", "Clean the data": "Limpiar los datos", "Find the source": "Encontrar el origen", "Check for repeats": "Revisar si se repite", "Save and report": "Guardar y reportar", "Waiting": "En espera", "Phone incomplete, a person should review it": "Teléfono incompleto, lo debe revisar una persona", "Unknown": "Sin dato", "blank": "vacío", "campaign not certain, left blank": "campaña dudosa, se deja vacía", "Already in the database, so it updates that record": "Ya está en la base, así que actualiza ese registro", "New person, so it creates a record": "Persona nueva, así que crea un registro", "Without a full phone it can't compare, so it creates a record for review": "Sin teléfono completo no puede comparar, así que crea un registro para revisión", "Database and report updated": "Base de datos y reporte actualizados", "No name": "Sin nombre", "Running": "Corriendo", "Run the automation": "Correr la automatización", "Examples": "Ejemplos", "Day to day": "Día a día", "How I solve problems": "Cómo resuelvo problemas", "Working with AI": "Trabajo con IA", "Contact": "Contacto", "I make sure each lead arrives complete, along with the ad that brought it": "Me aseguro de que cada prospecto llegue completo, junto con el anuncio que lo trajo", "A lead is a person who calls or leaves their details because they want a quote. I'm Adrian Granados, System Integration Specialist at WebRunner Media Group, a marketing agency for home improvement companies in the United States and Canada.": "Un prospecto es una persona que llama o deja sus datos porque quiere una cotización. Soy Adrian Granados, especialista en integración de sistemas en WebRunner Media Group, una agencia de marketing para empresas de mejoras del hogar en Estados Unidos y Canadá.", "See what I do": "Ver lo que hago", "Ad": "Anuncio", "Google or Facebook": "Google o Facebook", "Call": "Llamada", "tracked number": "número rastreable", "Form": "Formulario", "website or campaign": "sitio o campaña", "Sheet": "Hoja", "every lead, in order": "cada prospecto, en orden", "GoHighLevel": "GoHighLevel", "follow-up": "seguimiento", "Client CRM": "CRM cliente", "sales and status": "ventas y estado", "Automation": "Automatización", "cleans the data": "ordena los datos", "finds the source": "identifica el origen", "checks for repeats": "revisa si se repite", "What I do day to day": "Lo que hago en el día a día", "Track every lead": "Rastrear cada prospecto", "I set up tracked phone numbers in CallRail, forms and UTMs, the tags in a link that say which ad a person came from.": "Configuro teléfonos rastreables en CallRail, formularios y UTMs, las etiquetas de un link que dicen de qué anuncio llegó una persona.", "Connect systems": "Conectar sistemas", "I link forms, calls and ads with the CRM, the spreadsheets and each company's own tools, so nobody has to copy data by hand.": "Uno formularios, llamadas y anuncios con el CRM, las hojas de cálculo y las herramientas de cada empresa, para que nadie copie datos a mano.", "Build automations": "Construir automatizaciones", "I use n8n and Zapier, with JavaScript when the ready-made steps are not enough.": "Uso n8n y Zapier, y JavaScript cuando los pasos ya hechos no alcanzan.", "Prepare reports": "Preparar reportes", "Tables and dashboards that show which channels bring appointments and sales, used by strategists and ad specialists.": "Tablas y tableros que muestran qué canales traen citas y ventas, para estrategas y especialistas en anuncios.", "Launch new accounts": "Arrancar cuentas nuevas", "I set up the connections, send test leads and check that each one arrives complete before going live.": "Preparo las conexiones, mando prospectos de prueba y reviso que cada uno llegue completo antes de publicar.", "Fix what fails": "Arreglar lo que falla", "An alert or a teammate tells me something is off. I find the cause, correct it and leave notes for the team.": "Un aviso o un compañero me dice que algo anda mal. Encuentro la causa, la corrijo y dejo notas para el equipo.", "I look for the cause, then fix it once for everyone": "Busco la causa y la corrijo una vez para todos", "Many automations start from the same template. When one fails, the problem may be in all of them.": "Muchas automatizaciones salen de la misma plantilla. Cuando una falla, el problema puede estar en todas.", "The template": "La plantilla", "Example: one case fails, and the template shows where else to look.": "Ejemplo: falla un caso, y la plantilla dice dónde más buscar.", "I look at the real case": "Reviso el caso real", "I open the run that failed and check what came in and what each system answered.": "Abro la ejecución que falló y veo qué dato entró y qué contestó cada sistema.", "I ask how people use it": "Pregunto cómo lo usan", "The code is only half of it. How a team fills in a field or closes a sale often explains the error.": "El código es solo la mitad. La forma en que un equipo llena un campo o cierra una venta muchas veces explica el error.", "I test the fix on one": "Pruebo la corrección en uno", "I save a backup, correct a single case and confirm that only the planned part changed.": "Guardo un respaldo, corrijo un solo caso y confirmo que solo cambió lo planeado.", "I apply it to the rest": "La aplico a los demás", "Then I update the template, so the next automation starts out right.": "Después actualizo la plantilla, para que la siguiente automatización ya nazca bien.", "Data the team can trust": "Datos en los que el equipo puede confiar", "Names change, records arrive half empty and people write things their own way. I build tools that compare, complete and point out what is doubtful.": "Los nombres cambian, los registros llegan a medias y cada quien escribe a su manera. Construyo herramientas que comparan, completan y señalan lo dudoso.", "Blank beats wrong": "Mejor vacío que incorrecto", "If a match is not certain, the tool leaves it empty for a person to decide. It suggests first, and the original data stays untouched until someone approves.": "Si una coincidencia no es segura, la herramienta la deja vacía para que decida una persona. Primero propone, y los datos originales no se tocan hasta que alguien autoriza.", "Old record": "Registro viejo", "Real campaign": "Campaña real", "Decision": "Decisión", "Filled in": "Se completa", "Two possible matches": "Dos posibles", "Left blank": "Se deja vacío", "Example with made-up names.": "Ejemplo con nombres inventados.", "Faster with AI, and still checked by me": "Más rápido con IA, y revisado por mí", "I use Claude Code to investigate, write and test. This is how long a fix takes me, investigation included.": "Uso Claude Code para investigar, escribir y probar. Esto es lo que me toma una corrección, con la investigación incluida.", "A complex problem": "Un problema complejo", "Before": "Antes", "1 to 3 hours": "1 a 3 horas", "Today": "Hoy", "about 20 minutes": "unos 20 minutos", "A very complex one": "Uno muy complejo", "up to 6 hours": "hasta 6 horas", "about 40 minutes": "unos 40 minutos", "My own estimate. Bars show the longest time in each range.": "Estimación propia. Las barras muestran el tiempo más largo de cada rango.", "I set the rules": "Yo pongo las reglas", "I decide what changes, what stays the same and when to stop.": "Decido qué cambia, qué se queda igual y cuándo parar.", "I check real results": "Reviso resultados reales", "I look at a run with real data before I call something done.": "Veo una ejecución con datos reales antes de dar algo por terminado.", "AI only where it helps": "IA solo donde sirve", "If a simple rule solves it, I use the rule. It's free and gives the same answer every time.": "Si una regla sencilla lo resuelve, uso la regla. Es gratis y siempre da la misma respuesta.", "The same work fits any business that receives inquiries": "Lo mismo sirve para cualquier negocio que recibe consultas", "A clinic, a law firm and a roofing company share these three needs.": "Una clínica, una firma de abogados y una empresa de techos comparten estas tres necesidades.", "Intake": "Captación", "Calls, forms and ads in one place, with repeat contacts detected.": "Llamadas, formularios y anuncios en un solo lugar, con los contactos repetidos detectados.", "Follow-up": "Seguimiento", "The status of each inquiry, up to date in every system.": "El estado de cada consulta, al día en todos los sistemas.", "Reports": "Reportes", "Which channels bring clients, beyond clicks.": "Qué canales traen clientes, más allá de los clics.", "Try a small version": "Prueba una versión pequeña", "A person leaves their details and the system cleans them, finds which ad brought them, checks for repeats and updates the report. Edit the fields and see what happens.": "Una persona deja sus datos y el sistema los limpia, encuentra qué anuncio la trajo, revisa si se repite y actualiza el reporte. Cambia los campos y mira qué pasa.", "New person": "Persona nueva", "Repeated": "Repetida", "Missing data": "Datos incompletos", "Name": "Nombre", "Phone": "Teléfono", "Link they came from": "Link por el que llegó", "Database": "Base de datos", "Source": "Origen", "Campaign": "Campaña", "Report by source": "Reporte por origen", "See the code that just ran": "Ver el código que acaba de correr", "It runs in your browser with made-up contacts, and nothing you type is sent or saved.": "Corre en tu navegador con contactos inventados, y nada de lo que escribas se envía ni se guarda.", "Tools I use here": "Herramientas que uso aquí", "n8n, Zapier, JavaScript, APIs and webhooks": "n8n, Zapier, JavaScript, APIs y webhooks", "Client systems": "Sistemas de clientes", "GoHighLevel, JobTread, JobNimbus and others": "GoHighLevel, JobTread, JobNimbus y otros", "Lead tracking": "Rastreo de prospectos", "CallRail, Google Ads, Google Tag Manager and Instapage": "CallRail, Google Ads, Google Tag Manager e Instapage", "Data and AI": "Datos e IA", "Google Sheets, BigQuery, Looker Studio and Claude Code": "Google Sheets, BigQuery, Looker Studio y Claude Code", "Automation and AI specialist": "Especialista en automatización e inteligencia artificial", "Contact me": "Contáctame", "Sections": "Secciones", "Ads, calls and forms go through an automation and end up in a sheet, GoHighLevel and the client's own system": "Anuncios, llamadas y formularios pasan por una automatización y terminan en una hoja, en GoHighLevel y en el sistema del cliente", "A template at the top and the automations that came from it, with one failing case highlighted": "Una plantilla arriba y las automatizaciones que salieron de ella, con un caso que falla resaltado"};
+const root=document.documentElement,langB=document.getElementById('lang');let es=false;
+const orig=new WeakMap();
+const paint=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#lang,.dyn,.flow'))continue;if(!orig.has(n))orig.set(n,n.data);const o=orig.get(n),k=o.trim();n.data=es&&ES[k]?o.replace(k,()=>ES[k]):o}};
+const arias=[...document.querySelectorAll('[aria-label]:not(#lang)')].map(e=>[e,e.getAttribute('aria-label')]);
+const setLang=v=>{es=v;root.lang=es?'es':'en';document.title=es?'Trabajo en WebRunner Media Group':'WebRunner Media Group work';langB.textContent=es?'EN':'ES';langB.lang=es?'en':'es';langB.setAttribute('aria-label',es?'View in English':'Ver en español');for(const[e,t]of arias)e.setAttribute('aria-label',es&&ES[t]||t);paint(document.body)};
+langB.addEventListener('click',()=>{setLang(!es);try{localStorage.setItem('lang',es?'es':'en')}catch{}});
+try{if(localStorage.getItem('lang')==='es')setLang(true)}catch{}
+
+/* Demo: corre completa en el navegador */
+function cleanName(text) {
+  return text.trim().replace(/\s+/g, ' ').toLowerCase()
+    .replace(/(^|[\s-])\p{L}/gu, letter => letter.toUpperCase());
+}
+function cleanPhone(text) {
+  const digits = text.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (digits.length !== 10) return null; // incomplete: a person reviews it
+  return `+1 (${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+}
+function findSource(link, campaigns) {
+  const query = new URLSearchParams(link.split('?')[1] || '');
+  const names = { google: 'Google', facebook: 'Facebook', instagram: 'Instagram' };
+  const source = names[(query.get('utm_source') || '').toLowerCase()]
+    || (query.has('gclid') ? 'Google' : query.has('fbclid') ? 'Facebook' : null);
+  const words = (query.get('utm_campaign') || '').toLowerCase().split(/[^a-z]+/);
+  const matches = campaigns.filter(name =>
+    name.toLowerCase().split(' ').every(word => words.includes(word)));
+  // Blank is better than wrong: it only fills in a single, certain match
+  return { source, campaign: matches.length === 1 ? matches[0] : null };
+}
+function findRepeat(phone, contacts) {
+  return phone ? contacts.find(person => person.phone === phone) : undefined;
+}
+{
+const $=i=>document.getElementById(i),tr=s=>es&&ES[s]||s,CAMP=['Roofing Fall','Siding Search','Windows Spring'];
+const base=()=>[{name:'Carlos Ruiz',phone:'+1 (480) 555-0117',source:'Facebook',campaign:'Siding Search'},{name:'Emma Clark',phone:'+1 (602) 555-0163',source:'Google',campaign:'Windows Spring'},{name:'Noah Brooks',phone:'+1 (623) 555-0128',source:'Google',campaign:'Roofing Fall'}];
+const EX=[['  LAURA   mendez ','602.555.0142','https://example.com/?utm_source=google&utm_campaign=roofing_fall_24'],['carlos RUIZ','1 480 555 0117','https://example.com/?utm_source=google&utm_campaign=siding-search'],['ana  lopez','555 01','https://example.com/?utm_source=google&utm_campaign=promo2']];
+const NAMES=['Received','Clean the data','Find the source','Check for repeats','Save and report'];
+let db=base(),hit=null,res=null,shown=0,busy=false;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const line=i=>{if(!res||i>=shown)return tr('Waiting');const R=res;return[
+  ()=>`${R.raw.name.trim()||tr('No name')} · ${R.raw.phone.trim()||tr('blank')}`,
+  ()=>`${R.name||tr('No name')} · ${R.phone||tr('Phone incomplete, a person should review it')}`,
+  ()=>`${R.source||tr('Unknown')} · ${R.campaign||tr('campaign not certain, left blank')}`,
+  ()=>tr(!R.phone?"Without a full phone it can't compare, so it creates a record for review":R.repeat?'Already in the database, so it updates that record':'New person, so it creates a record'),
+  ()=>tr('Database and report updated')][i]()};
+const warn=i=>res&&((i===1&&!res.phone)||(i===2&&!res.campaign)||(i===3&&!res.phone));
+const draw=()=>{
+  $('flow').replaceChildren(...NAMES.map((n,i)=>{const l=el('li',null,res&&i<shown?(warn(i)?'on warn':'on'):'');l.append(el('b',tr(n)),el('span',line(i)));return l}));
+  $('rows').replaceChildren(...db.map(p=>{const r=el('tr',null,p===hit?'hit':'');for(const v of[p.name||tr('No name'),p.phone||tr('blank'),p.source||tr('Unknown'),p.campaign||tr('blank')])r.append(el('td',v));return r}));
+  const c={};for(const p of db){const s=p.source||'Unknown';c[s]=(c[s]||0)+1}
+  $('bars').replaceChildren(...Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([s,n])=>{const v=el('div',tr(s));v.append(el('em',n));const b=el('i');b.style.width=n/db.length*100+'%';v.append(b);return v}));
+  $('run').disabled=busy;$('run').textContent=tr(busy?'Running':'Run the automation')};
+const fill=i=>{[$('i-name').value,$('i-phone').value,$('i-link').value]=EX[i];[...document.querySelectorAll('.pick button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+document.querySelectorAll('.pick button').forEach((b,i)=>b.addEventListener('click',()=>{if(busy)return;fill(i);res=null;hit=null;shown=0;draw()}));
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;
+  const raw={name:$('i-name').value,phone:$('i-phone').value,link:$('i-link').value},name=cleanName(raw.name),phone=cleanPhone(raw.phone),{source,campaign}=findSource(raw.link,CAMP),repeat=findRepeat(phone,db);
+  res={raw,name,phone,source,campaign,repeat};hit=null;shown=0;
+  const wait=matchMedia('(prefers-reduced-motion:reduce)').matches?0:550;
+  while(shown<5){shown++;if(shown===5){if(repeat){Object.assign(repeat,{name:name||repeat.name,source:source||repeat.source,campaign:campaign||repeat.campaign});hit=repeat}else{hit={name,phone,source,campaign};db=[hit,...db].slice(0,8)}busy=false}draw();if(shown<5)await new Promise(r=>setTimeout(r,wait))}});
+$('code').textContent=[cleanName,cleanPhone,findSource,findRepeat].map(String).join('\n\n');
+langB.addEventListener('click',draw);fill(0);draw();
+}
+}
+</script>
+</body>
+</html>
