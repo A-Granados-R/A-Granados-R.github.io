@@ -44,7 +44,7 @@ nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}nav a:
 @media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:340px}}
 @media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav aria-label="Sections"><div class="w"><b>Adrian Granados</b><a href="#projects">Projects</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="lang" type="button" lang="es" aria-label="Ver en español">ES</button></div></nav>
+<nav aria-label="Sections"><div class="w"><b>Adrian Granados</b><a href="#projects">Projects</a><a href="#agents">AI agents</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="lang" type="button" lang="es" aria-label="Ver en español">ES</button></div></nav>
 
 <header class="hero"><div class="w">
   <div>
@@ -90,11 +90,43 @@ nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}nav a:
 </div></section>
 
 <style>
+.ag .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:center}
+.ag .lead{margin-top:16px;color:var(--dim);max-width:52ch}
+.ag dl{margin:32px 0 0;display:grid;gap:22px}.ag dt{font-size:20px;font-weight:600;line-height:1.3}.ag dd{margin:4px 0 0;color:var(--dim);max-width:58ch}
+.tree{margin:0;padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:16px;list-style:none;font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tree ul{list-style:none;margin:10px 0 0 6px;padding:0 0 0 20px;border-left:2px solid var(--line);display:grid;gap:10px}
+.tree li+li{margin-top:0}.tree>li+li{margin-top:16px}.tree b{color:var(--blue);font-weight:600}.tree span{display:block;color:var(--dim);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+.ag .proof{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:75ch}
+.ag .proof a{color:var(--blue);font-weight:600}
+@media(max-width:860px){.ag .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ag" id="agents"><div class="w">
+  <div class="top">
+    <div>
+      <h2>How I work with AI agents</h2>
+      <p class="lead">I set them up to know the business from the first message, so nobody has to explain the same thing twice.</p>
+      <dl>
+        <div><dt>Context</dt><dd>Organized Markdown files tell the agent how the business works, what the rules are and when to ask first.</dd></div>
+        <div><dt>Connectors</dt><dd>The agent works directly in the tools the team already uses, such as the store, spreadsheets and files.</dd></div>
+        <div><dt>Skills</dt><dd>Tasks that repeat become saved instructions, so they come out the same way whoever asks.</dd></div>
+      </dl>
+    </div>
+    <ul class="tree" aria-label="Example of how I organize an agent's files">
+      <li><b>CLAUDE.md</b><span>what it does, and what it asks first</span></li>
+      <li><b>docs/</b><ul><li>business.md<span>hours, team and daily work</span></li><li>store.md<span>products, prices and rules</span></li><li>voice.md<span>how the brand writes</span></li></ul></li>
+      <li><b>skills/</b><ul><li>weekly-report<span>same steps, same result</span></li></ul></li>
+      <li><b>requests.md</b><span>what the team wants built next</span></li>
+    </ul>
+  </div>
+  <p class="proof">I built this structure for Dalila's team, and I use it to develop my own app. <a href="dalila.html#agente">See how it works at Dalila</a></p>
+</div></section>
+
+<style>
 .me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px}
 .me dl{margin:0;display:grid;gap:26px}.me dt{font-size:20px;font-weight:600;line-height:1.3}.me dd{margin:4px 0 0;color:var(--dim);max-width:62ch}
 @media(max-width:800px){.me{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="about"><div class="w me">
+<section class="band alt" id="about"><div class="w me">
   <h2>A bit about me</h2>
   <dl>
     <div><dt>AI is part of my day</dt><dd>I use it to build, test and write. I also know when a person needs to check the result.</dd></div>
@@ -109,7 +141,7 @@ nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}nav a:
 .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,80px);margin-top:40px}.ex p{color:var(--dim);margin-top:6px}
 @media(max-width:700px){.xp>div,.ex{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="experience"><div class="w">
+<section class="band" id="experience"><div class="w">
   <h2>Experience</h2>
   <div class="xp" id="xp"></div>
   <div class="ex"><div><h3>Tools</h3><p>n8n, Zapier, Apps Script, JavaScript, APIs, Google Sheets, HubSpot, Salesforce, GoHighLevel, monday.com, Lawmatics, PracticePanther, CallRail, Google Ads, GA4, Shopify, Supabase, Claude and OpenAI.</p></div><div><h3>Certifications</h3><p>IBM Data Analytics Program, December 2024. AI for Hospitality, Universidad Anáhuac Cancún.</p></div></div>
@@ -129,6 +161,7 @@ const XP=[['Nov 2025 – today','AI automation consultant, Dalila Casa Repostera
 const esc=s=>s.replace(/&/g,'&amp;');
 document.getElementById('xp').innerHTML=XP.map(r=>`<div><time>${r[0]}</time><div><h3>${esc(r[1])}</h3><p>${r[2]}</p></div></div>`).join('');
 const ES={
+"AI agents": "Agentes de IA", "How I work with AI agents": "Cómo trabajo con agentes de IA", "I set them up to know the business from the first message, so nobody has to explain the same thing twice.": "Los preparo para que conozcan el negocio desde el primer mensaje, y nadie tenga que explicar lo mismo dos veces.", "Context": "Contexto", "Organized Markdown files tell the agent how the business works, what the rules are and when to ask first.": "Archivos Markdown ordenados le dicen al agente cómo funciona el negocio, cuáles son las reglas y cuándo debe preguntar antes.", "Connectors": "Conectores", "The agent works directly in the tools the team already uses, such as the store, spreadsheets and files.": "El agente trabaja directo en las herramientas que el equipo ya usa, como la tienda, las hojas de cálculo y los archivos.", "Skills": "Skills", "Tasks that repeat become saved instructions, so they come out the same way whoever asks.": "Las tareas que se repiten se vuelven instrucciones guardadas, y salen igual sin importar quién las pida.", "Example of how I organize an agent's files": "Ejemplo de cómo organizo los archivos de un agente", "what it does, and what it asks first": "qué hace y qué pregunta antes", "business.md": "negocio.md", "hours, team and daily work": "horarios, equipo y operación", "store.md": "tienda.md", "products, prices and rules": "productos, precios y reglas", "voice.md": "voz.md", "how the brand writes": "cómo escribe la marca", "weekly-report": "reporte-semanal", "same steps, same result": "mismos pasos, mismo resultado", "requests.md": "solicitudes.md", "what the team wants built next": "lo que el equipo quiere que se construya", "I built this structure for Dalila's team, and I use it to develop my own app.": "Construí esta estructura para el equipo de Dalila, y la uso para desarrollar mi propia app.", "See how it works at Dalila": "Ver cómo funciona en Dalila",
 "Sections": "Secciones",
 "Projects": "Proyectos",
 "Experience": "Experiencia",
