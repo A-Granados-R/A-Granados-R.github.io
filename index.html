@@ -23,6 +23,11 @@ p{max-width:66ch}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+.say{margin:18px 0;padding:clamp(28px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:16px}
+.say blockquote{margin:0;display:grid;gap:14px}.say blockquote p{max-width:62ch;font-size:clamp(18px,2vw,22px);line-height:1.5;text-wrap:pretty}
+.say figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:24px}.say figcaption span{color:var(--dim)}.say .tr{font-size:14px}
+</style>
 </head>
 <body>
 <style>
@@ -82,6 +87,7 @@ nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}nav a:
     <div><p class="lab">Most relevant project</p><h3>Dalila Casa Repostera</h3><p class="dim">A well-known bakery in Guadalajara. I run its technology: an AI assistant that serves customers on WhatsApp, a dashboard for the team, and everything connected to its online store.</p><span class="go">Open the project</span></div>
     <div class="nums"><div><b>29 s</b><span>to reply to a customer; it used to take 4.9 minutes</span></div><div><b>67%</b><span>of the assistant's chats handled without the team</span></div><div><b>54%</b><span>fewer messages typed by the team per day</span></div></div>
   </a>
+<figure class="say"><blockquote><p>We highly recommend Adrián! My partners and I have been working with him for several months, and he has always been very attentive and organized. He explains everything to us in detail and solves whatever comes up.</p><p>He created our Shopify store, and for a business with so many product options, he has given us everything we need!</p></blockquote><figcaption><!-- logo --><b>Sofía G.</b><span>Dalila Casa Repostera</span><span class="tr">Translated from Spanish</span></figcaption></figure>
   <div class="more">
     <article><p class="lab">Day-to-day work</p><h3>WebRunner Media Group</h3><p>My current job. I connect calls, forms and ads so each client's data arrives on its own.</p></article>
     <article><p class="lab">Law firm</p><h3>Client intake and reports</h3><p>I spent a year inside a law firm, automating how new clients came in and building its first dashboard.</p></article>
@@ -161,7 +167,10 @@ nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}nav a:
 const XP=[['Nov 2025 – today','AI automation consultant, Dalila Casa Repostera','Independent project, with a break from March to August 2026.'],['Sep 2025 – today','System Integration Specialist, WebRunner Media Group','Marketing agency. Connections between tools, and reports.'],['Sep 2025 – Feb 2026','AI Automation Specialist, legal marketing agency','Part time. New client inquiries for law firms and other businesses.'],['Jul 2024 – Jul 2025','Software and data operations, law firm','Client intake, clean data and reports.'],['Mar 2022 – Jun 2024','Tech Support Team Lead, SpotOn','Promoted within five months to lead 8 people.']];
 const esc=s=>s.replace(/&/g,'&amp;');
 document.getElementById('xp').innerHTML=XP.map(r=>`<div><time>${r[0]}</time><div><h3>${esc(r[1])}</h3><p>${r[2]}</p></div></div>`).join('');
-const ES={
+const ES={"We highly recommend Adri\u00e1n! My partners and I have been working with him for several months, and he has always been very attentive and organized. He explains everything to us in detail and solves whatever comes up.": "¡Recomendamos bastante a Adrián! Mis socios y yo llevamos varios meses trabajando con él y siempre ha sido muy atento y organizado. Nos explica detalladamente todo y soluciona lo que se presenta.",
+"He created our Shopify store, and for a business with so many product options, he has given us everything we need!": "Nos creó nuestra página de Shopify y, para ser un negocio con muchas variantes, ¡nos ha dado todo lo que se necesita!",
+"Translated from Spanish": "Mensaje original en español",
+
 "See the app": "Ver la app",
 "See the work": "Ver el trabajo",
 "AI agents": "Agentes de IA",
