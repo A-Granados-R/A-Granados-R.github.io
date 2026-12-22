@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinanZap, a personal finance app</title>
+<meta name="description" content="FinanZap, a personal finance app with an AI assistant, and what Adrian Granados learned building it.">
+<style>
+:root{color-scheme:dark;--bg:#000;--surface:#020A14;--card:#041628;--line:#0A2540;--blue:#00BFFF;--cyan:#00FFFF;--ink:#E0F4FF;--dim:#8FB0CC;--red:#FF7A4D;--amber:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+p{max-width:66ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--dim)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#000d;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .w{display:flex;align-items:center;gap:22px;height:60px}
+nav b{margin-right:auto;font-weight:700}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}
+nav a:hover{color:var(--blue)}
+nav .up{color:var(--ink);font-size:16px}
+#lang{min-width:44px;min-height:44px;margin-left:-6px;border:0;background:none;color:var(--dim);font:500 14px system-ui,sans-serif;cursor:pointer}#lang:hover{color:var(--blue)}
+@media(max-width:640px){nav .w>a:not([href="#contacto"]){display:none}}
+.hero{position:relative;background:radial-gradient(90% 70% at 75% 55%,#04203a 0,#000 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p{margin-top:20px;font-size:18px}
+.go{display:inline-block;margin-top:28px;padding:13px 22px;border-radius:14px;background:var(--blue);color:#00121f;font-weight:700;text-decoration:none}
+.go:hover{background:var(--cyan)}
+.hero svg{width:100%;height:auto;display:block}
+.hero text{fill:var(--ink);font-size:17px;font-weight:600}.hero .s{fill:var(--dim);font-size:14px;font-weight:400}
+.wire{fill:none;stroke:#0b3f63;stroke-width:2}
+.pulse{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-dasharray:26 400;animation:run 3.6s linear infinite}
+@keyframes run{from{stroke-dashoffset:426}to{stroke-dashoffset:0}}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.5}.box.on{stroke:var(--blue)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hero text{font-size:22px}.hero .s{display:none}}
+</style>
+<style>
+@media(max-width:560px){.mid{transform:translateY(48px)}}
+.w>.head{max-width:900px}.head p{margin-top:16px;color:var(--dim)}
+.src{background:var(--surface);border-block:1px solid var(--line)}
+.fix{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 72px;align-items:center;margin-top:48px}
+.fix svg{width:100%;height:auto}.grid text{fill:var(--ink);font-size:18px;font-weight:600}
+.fix ol{margin:0;padding:0;list-style:none;display:grid;gap:24px;counter-reset:n}
+.fix li{counter-increment:n;position:relative;padding-left:46px}.fix li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:700;font-size:15px;display:grid;place-items:center}
+.fix li p{color:var(--dim);margin-top:4px}
+.cap{margin-top:14px;font-size:14px;color:var(--dim)}
+.who{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);max-width:80ch}.who b{color:var(--ink)}
+.match{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 72px;align-items:center;margin-top:44px}
+.big{font-size:clamp(64px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--blue)}.match .big+p{margin-top:12px;color:var(--dim)}
+.tb{overflow-x:auto}.tb table{width:100%;border-collapse:collapse;font-size:15px}.tb th{text-align:left;font-weight:600;color:var(--dim);padding:0 14px 12px 0}.tb td{padding:14px 14px 14px 0;border-top:1px solid var(--line)}.tb td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+.ok{color:var(--blue);font-weight:600}.no{color:var(--amber);font-weight:600}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}.tri p{color:var(--dim);margin-top:8px}
+.time{display:grid;gap:30px;margin-top:44px;max-width:900px}.time h3{margin-bottom:12px}
+.bar{display:grid;grid-template-columns:74px minmax(0,1fr) ;gap:14px;align-items:center;margin-top:8px;font-size:15px;color:var(--dim)}.bar i{display:inline-block;vertical-align:middle;height:20px;border-radius:6px;background:#0b3f63;margin-right:12px}.bar.now i{background:var(--blue)}.bar b{color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.fix,.match,.tri{grid-template-columns:minmax(0,1fr)}}
+.tec{background:#00BFFF;color:#00121f}.tec .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px}
+.tec dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}.tec dt{font-weight:700}.tec dd{margin:2px 0 0}
+.fin .w{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
+@media(max-width:760px){.tec .w,.tec dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.fz .w{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.ph{width:100%;max-width:370px;margin:auto;padding:18px 16px 16px;background:var(--surface);border:1px solid #12456b;border-radius:36px}
+.ph header{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--blue);display:grid;place-items:center;font-size:15px}
+.hero .ph p,.hero .ph .bub{margin:14px 0 0;font-size:15px;line-height:1.45;padding:11px 14px;border-radius:18px;max-width:88%}
+.hero .ph .me1{margin-left:auto;width:fit-content;background:var(--blue);color:#00121f;border-bottom-right-radius:4px}
+.hero .ph .zap{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;width:fit-content}
+.ph ul{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.ph li+li{border-top:1px solid var(--line)}.ph label{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.ph input{flex:none;width:20px;height:20px;margin:0;accent-color:#00BFFF}.ph label>span:nth-child(2){flex:1}.ph b{font-size:15px;font-weight:600}
+.ph small{display:block;color:var(--dim);font-size:13px}.ph em{font-style:normal;color:var(--blue)}.ph i{font-style:normal}.amt{font-variant-numeric:tabular-nums;font-size:15px}
+.ph li.off em,.ph li.off i{display:none}
+.ph button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:14px;background:var(--blue);color:#00121f;font:700 16px system-ui,-apple-system,sans-serif;cursor:pointer}.ph button:hover{background:var(--cyan)}
+.ph button:disabled{background:#0A2540;color:var(--dim);cursor:default}.ph #again{background:none;border:1px solid var(--line);color:var(--blue)}
+.ph [hidden]{display:none}
+.hero .cap{text-align:center;font-size:14px;margin:14px auto 0}
+.les{color:var(--ink)!important}.les b{color:var(--blue)}
+.learn article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 64px;padding:32px 0;border-top:1px solid var(--line)}.learn article:first-child{border-top:0}
+.learn h3{font-size:22px}.learn p{color:var(--dim)}.learn p+p{margin-top:10px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}.duo>div{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:16px}.duo>div:first-child{border-color:var(--blue)}
+.duo ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--dim)}
+@media(max-width:860px){.fz .w,.learn article,.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Sections"><div class="w"><b><a class="up" href="index.html">← Adrian Granados</a></b><a href="#app">The app</a><a href="#learned">What I learned</a><a href="#ai">Building with AI</a><a href="#contacto">Contact</a><button id="lang" type="button" lang="es" aria-label="Ver en español">ES</button></div></nav>
+
+<header class="hero fz"><div class="w">
+  <div>
+    <h1>I had never used TypeScript, and I still built an iPhone app</h1>
+    <p class="dim">I started FinanZap because I needed to organize my own finances. Along the way I wanted to see how far I could take an app with AI inside, because that is something I really enjoy.</p>
+    <p class="dim">It reads bank statements, sorts each expense, and includes Zap, an AI assistant that answers using the person's own data. More than ten people have tried it, and it is not in the App Store yet.</p>
+    <a class="go" href="#learned">See what I learned</a>
+  </div>
+  <div>
+    <div class="ph" role="group" aria-label="Interactive example of Zap suggesting changes">
+      <header><span class="av" aria-hidden="true">⚡</span>Zap</header>
+      <p class="me1">Can you sort my 4 most recent expenses in "Other"?</p>
+      <div id="ask"><p class="zap">This is what I suggest. Uncheck anything you don't want to change.</p><ul><li><label><input type="checkbox" checked><span><b>Oxxo Centro</b><small>Other <i aria-hidden="true">→</i> <em>Food</em></small></span><span class="amt">$186</span></label></li><li><label><input type="checkbox" checked><span><b>Uber</b><small>Other <i aria-hidden="true">→</i> <em>Transport</em></small></span><span class="amt">$94</span></label></li><li><label><input type="checkbox" checked><span><b>Netflix</b><small>Other <i aria-hidden="true">→</i> <em>Subscriptions</em></small></span><span class="amt">$249</span></label></li><li><label><input type="checkbox" checked><span><b>Farmacia Guadalajara</b><small>Other <i aria-hidden="true">→</i> <em>Pharmacy</em></small></span><span class="amt">$310</span></label></li></ul><button type="button" id="apply">Apply changes</button></div>
+      <div id="done" hidden tabindex="-1"><div class="bub zap"><span>Done! Expenses updated:</span> <b id="n1"></b>. <span>Left as they were:</span> <b id="n0"></b>.</div><button type="button" id="again">Try again</button></div>
+    </div>
+    <p class="cap">Try it. This is a recreation with sample data.</p>
+  </div>
+</div></header>
+
+<section class="band" id="app"><div class="w">
+  <div class="head"><h2>The AI suggests, and the person decides</h2><p>Zap can look up information and suggest categories. It can't move money, connect to a bank or delete anything, and nothing changes until the person approves.</p></div>
+  <div class="tri">
+    <div><h3>Upload a bank statement</h3><p>The app reads the PDF or CSV, sorts the expenses and points out possible duplicates before saving.</p></div>
+    <div><h3>Ask in plain words</h3><p>"What did I spend the most on in November?" Zap checks the records before it answers.</p></div>
+    <div><h3>Plan the month</h3><p>Fixed expenses, budgets and goals in one place. The app won't let you budget more than you have left.</p></div>
+  </div>
+</div></section>
+
+<section class="band src" id="learned"><div class="w">
+  <div class="head" style="margin-bottom:28px"><h2>What went wrong, and what it taught me</h2></div>
+  <div class="learn"><article><h3>The assistant made up ID numbers</h3><div><p>I asked Zap to reorganize expenses and the changes were never saved.</p><p>I asked Zap itself what it was trying to do. It was using 1, 2, 3 because the app never gave it the real identifiers. Now it does.</p><p class="les"><b>What I learned:</b> When an AI is missing a piece of data, it may fill the gap. I check what it receives, not only how I ask.</p></div></article><article><h3>It worked for me, but not for the second user</h3><div><p>Another person tried to sign up and got an error.</p><p>The records showed an automatic step saving data in columns that did not exist. I checked the real table, fixed it and confirmed it live with that person.</p><p class="les"><b>What I learned:</b> That it works for the person who built it proves very little.</p></div></article><article><h3>The app opened to a black screen</h3><div><p>It installed on the iPhone but showed nothing, and each attempt took about an hour.</p><p>My first guess was wrong. I added a temporary message that showed the real error on the phone, and that led to the fix.</p><p class="les"><b>What I learned:</b> Before repeating a slow test, I make the error visible.</p></div></article><article><h3>The same expense, imported twice</h3><div><p>Two bank statements with overlapping dates repeated some expenses.</p><p>Looking for exact matches missed small differences. Now the app allows a 2 peso difference and shows the doubtful cases.</p><p class="les"><b>What I learned:</b> In real data, "equal" is rarely exact. When in doubt, a person decides.</p></div></article></div>
+</div></section>
+
+<section class="band" id="ai"><div class="w">
+  <div class="head"><h2>I directed the work, and AI wrote most of the code</h2><p>I came from automation, with a little JavaScript. I used Claude to plan, to build and to understand my own app piece by piece.</p></div>
+  <div class="duo">
+    <div><h3>What I did</h3><ul><li>Decided what to build, for whom and in what order</li><li>Set Zap's rules and limits</li><li>Tested on my iPhone and tracked down the errors</li><li>Ran the database changes and approved each step</li></ul></div>
+    <div><h3>What the AI did</h3><ul><li>Offered options, with their pros and risks</li><li>Wrote most of the code</li><li>Helped diagnose each error</li><li>Drafted the database changes</li></ul></div>
+  </div>
+  <p class="who">At first, each session started from zero. I moved the rules, the decisions and the mistakes not to repeat into one file that the AI reads before it starts.</p>
+</div></section>
+
+<section class="band src"><div class="w">
+  <div class="head"><h2>Where these ideas could help a business</h2></div>
+  <div class="tri">
+    <div><h3>Documents into data</h3><p>What reads a bank statement here could pull dates, names and amounts out of other files.</p></div>
+    <div><h3>Sorting with approval</h3><p>Emails or requests sorted by AI, with a person checking before anything is saved.</p></div>
+    <div><h3>Assistants with limits</h3><p>An AI that can look things up but can't change them on its own.</p></div>
+  </div>
+</div></section>
+
+<section class="tec band" style="padding-block:clamp(40px,5vw,72px)"><div class="w"><h2>What it's built with</h2>
+<dl><div><dt>App</dt><dd>React Native, Expo and TypeScript</dd></div><div><dt>Accounts and data</dt><dd>Supabase, where each person can only reach their own records</dd></div><div><dt>Artificial intelligence</dt><dd>Claude, through a server that keeps the key out of the app</dd></div><div><dt>Where it stands</dt><dd>On TestFlight, Apple's testing program, since December 2026. Next: privacy policy, password recovery and the App Store.</dd></div></dl></div></section>
+
+<footer class="fin band" id="contacto"><div class="w"><div><h2>Adrian Granados</h2><p class="dim" style="margin-top:14px">Automation and AI specialist</p></div><a class="go" style="margin:0" href="index.html#contact">Contact me</a></div></footer>
+<script>
+{
+const ES={"The app": "La app", "What I learned": "Lo que aprendí", "Building with AI": "Construir con IA", "Contact": "Contacto", "I had never used TypeScript, and I still built an iPhone app": "Nunca había usado TypeScript, y aun así construí una app para iPhone", "I started FinanZap because I needed to organize my own finances. Along the way I wanted to see how far I could take an app with AI inside, because that is something I really enjoy.": "Empecé FinanZap porque necesitaba organizar mis propias finanzas. En el camino quise ver hasta dónde podía llevar una app con inteligencia artificial adentro, porque eso es algo que me gusta mucho hacer.", "It reads bank statements, sorts each expense, and includes Zap, an AI assistant that answers using the person's own data. More than ten people have tried it, and it is not in the App Store yet.": "Lee estados de cuenta, ordena cada gasto e incluye a Zap, un asistente de IA que contesta con los datos de la propia persona. Más de diez personas la han probado, y todavía no está en el App Store.", "See what I learned": "Ver lo que aprendí", "Can you sort my 4 most recent expenses in \"Other\"?": "¿Me acomodas los 4 gastos más recientes de \"Otro\"?", "This is what I suggest. Uncheck anything you don't want to change.": "Esto es lo que propongo. Desmarca lo que no quieras cambiar.", "Other": "Otro", "Food": "Comida", "Transport": "Transporte", "Subscriptions": "Suscripciones", "Pharmacy": "Farmacia", "Apply changes": "Aplicar cambios", "Done! Expenses updated:": "¡Listo! Gastos actualizados:", "Left as they were:": "Sin cambios:", "Try again": "Probar otra vez", "Try it. This is a recreation with sample data.": "Pruébalo. Es una recreación con datos de ejemplo.", "The AI suggests, and the person decides": "La IA propone y la persona decide", "Zap can look up information and suggest categories. It can't move money, connect to a bank or delete anything, and nothing changes until the person approves.": "Zap puede consultar información y proponer categorías. No puede mover dinero, conectarse a un banco ni borrar nada, y nada cambia hasta que la persona aprueba.", "Upload a bank statement": "Subir un estado de cuenta", "The app reads the PDF or CSV, sorts the expenses and points out possible duplicates before saving.": "La app lee el PDF o CSV, ordena los gastos y señala posibles duplicados antes de guardar.", "Ask in plain words": "Preguntar en palabras normales", "\"What did I spend the most on in November?\" Zap checks the records before it answers.": "\"¿En qué gasté más en noviembre?\" Zap consulta los registros antes de contestar.", "Plan the month": "Planear el mes", "Fixed expenses, budgets and goals in one place. The app won't let you budget more than you have left.": "Gastos fijos, presupuestos y metas en un solo lugar. La app no deja presupuestar más de lo que queda.", "What went wrong, and what it taught me": "Lo que salió mal y lo que me enseñó", "The assistant made up ID numbers": "El asistente inventaba identificadores", "I asked Zap to reorganize expenses and the changes were never saved.": "Le pedía a Zap que reordenara gastos y los cambios nunca se guardaban.", "I asked Zap itself what it was trying to do. It was using 1, 2, 3 because the app never gave it the real identifiers. Now it does.": "Le pregunté al propio Zap qué estaba intentando. Usaba 1, 2, 3 porque la app nunca le daba los identificadores reales. Ahora sí se los da.", "What I learned:": "Lo que aprendí:", "When an AI is missing a piece of data, it may fill the gap. I check what it receives, not only how I ask.": "Cuando a una IA le falta un dato, puede rellenar el hueco. Reviso qué información recibe, no solo cómo se la pido.", "It worked for me, but not for the second user": "A mí me funcionaba, al segundo usuario no", "Another person tried to sign up and got an error.": "Otra persona intentó crear su cuenta y recibió un error.", "The records showed an automatic step saving data in columns that did not exist. I checked the real table, fixed it and confirmed it live with that person.": "Los registros mostraron que un paso automático guardaba datos en columnas que no existían. Consulté la tabla real, lo corregí y lo confirmé en vivo con esa persona.", "That it works for the person who built it proves very little.": "Que le funcione a quien lo construyó prueba muy poco.", "The app opened to a black screen": "La app abría en negro", "It installed on the iPhone but showed nothing, and each attempt took about an hour.": "Se instalaba en el iPhone pero no mostraba nada, y cada intento tomaba cerca de una hora.", "My first guess was wrong. I added a temporary message that showed the real error on the phone, and that led to the fix.": "Mi primera hipótesis estaba mal. Agregué un aviso temporal que mostraba el error real en el teléfono, y eso llevó a la solución.", "Before repeating a slow test, I make the error visible.": "Antes de repetir una prueba lenta, hago visible el error.", "The same expense, imported twice": "El mismo gasto, importado dos veces", "Two bank statements with overlapping dates repeated some expenses.": "Dos estados de cuenta con fechas en común repetían algunos gastos.", "Looking for exact matches missed small differences. Now the app allows a 2 peso difference and shows the doubtful cases.": "Buscar coincidencias exactas dejaba pasar diferencias pequeñas. Ahora la app tolera 2 pesos de diferencia y muestra los casos dudosos.", "In real data, \"equal\" is rarely exact. When in doubt, a person decides.": "En datos reales, \"igual\" casi nunca es exacto. Cuando hay duda, decide una persona.", "I directed the work, and AI wrote most of the code": "Yo dirigí el trabajo y la IA escribió casi todo el código", "I came from automation, with a little JavaScript. I used Claude to plan, to build and to understand my own app piece by piece.": "Yo venía de la automatización y sabía un poco de JavaScript. Usé Claude para planear, para construir y para entender mi propia app pieza por pieza.", "What I did": "Lo que hice yo", "Decided what to build, for whom and in what order": "Decidí qué construir, para quién y en qué orden", "Set Zap's rules and limits": "Definí las reglas y los límites de Zap", "Tested on my iPhone and tracked down the errors": "Probé en mi iPhone y rastreé los errores", "Ran the database changes and approved each step": "Ejecuté los cambios de base de datos y aprobé cada paso", "What the AI did": "Lo que hizo la IA", "Offered options, with their pros and risks": "Propuso opciones, con ventajas y riesgos", "Wrote most of the code": "Escribió casi todo el código", "Helped diagnose each error": "Ayudó a diagnosticar cada error", "Drafted the database changes": "Redactó los cambios de base de datos", "At first, each session started from zero. I moved the rules, the decisions and the mistakes not to repeat into one file that the AI reads before it starts.": "Al principio, cada sesión empezaba de cero. Pasé las reglas, las decisiones y los errores que no hay que repetir a un archivo que la IA lee antes de empezar.", "Where these ideas could help a business": "Dónde servirían estas ideas en un negocio", "Documents into data": "De documentos a datos", "What reads a bank statement here could pull dates, names and amounts out of other files.": "Lo que aquí lee un estado de cuenta podría sacar fechas, nombres y montos de otros archivos.", "Sorting with approval": "Clasificar con aprobación", "Emails or requests sorted by AI, with a person checking before anything is saved.": "Correos o solicitudes que ordena la IA, con una persona que revisa antes de guardar.", "Assistants with limits": "Asistentes con límites", "An AI that can look things up but can't change them on its own.": "Una IA que puede consultar, pero no cambiar cosas por su cuenta.", "What it's built with": "Con qué está hecha", "App": "App", "React Native, Expo and TypeScript": "React Native, Expo y TypeScript", "Accounts and data": "Cuentas y datos", "Supabase, where each person can only reach their own records": "Supabase, donde cada persona solo accede a sus propios registros", "Artificial intelligence": "Inteligencia artificial", "Claude, through a server that keeps the key out of the app": "Claude, por medio de un servidor que mantiene la clave fuera de la app", "Where it stands": "En qué va", "On TestFlight, Apple's testing program, since December 2026. Next: privacy policy, password recovery and the App Store.": "En TestFlight, el programa de pruebas de Apple, desde diciembre de 2026. Sigue: política de privacidad, recuperar contraseña y el App Store.", "Automation and AI specialist": "Especialista en automatización e inteligencia artificial", "Contact me": "Contáctame", "Sections": "Secciones", "Interactive example of Zap suggesting changes": "Ejemplo interactivo de Zap proponiendo cambios"};
+const root=document.documentElement,langB=document.getElementById('lang');let es=false;
+const orig=new WeakMap();
+const paint=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#lang'))continue;if(!orig.has(n))orig.set(n,n.data);const o=orig.get(n),k=o.trim();n.data=es&&ES[k]?o.replace(k,()=>ES[k]):o}};
+const arias=[...document.querySelectorAll('[aria-label]:not(#lang)')].map(e=>[e,e.getAttribute('aria-label')]);
+const setLang=v=>{es=v;root.lang=es?'es':'en';document.title=es?'FinanZap, app de finanzas personales':'FinanZap, a personal finance app';langB.textContent=es?'EN':'ES';langB.lang=es?'en':'es';langB.setAttribute('aria-label',es?'View in English':'Ver en español');for(const[e,t]of arias)e.setAttribute('aria-label',es&&ES[t]||t);paint(document.body)};
+const $=i=>document.getElementById(i),ck=[...document.querySelectorAll('.ph input')];
+const sync=()=>{for(const c of ck)c.closest('li').classList.toggle('off',!c.checked);$('apply').disabled=!ck.some(c=>c.checked)};
+ck.forEach(c=>c.addEventListener('change',sync));
+$('apply').addEventListener('click',()=>{const n=ck.filter(c=>c.checked).length;$('n1').textContent=n;$('n0').textContent=ck.length-n;$('ask').hidden=true;$('done').hidden=false;$('done').focus()});
+$('again').addEventListener('click',()=>{ck.forEach(c=>c.checked=true);sync();$('done').hidden=true;$('ask').hidden=false;ck[0].focus()});
+sync();
+langB.addEventListener('click',()=>{setLang(!es);try{localStorage.setItem('lang',es?'es':'en')}catch{}});
+try{if(localStorage.getItem('lang')==='es')setLang(true)}catch{}
+}
+</script>
+</body>
+</html>
